@@ -115,6 +115,54 @@ main{flex:1;display:flex;min-height:0;gap:12px;padding:12px}
 .cover{background:linear-gradient(160deg,#141a36,#2a1f4a);cursor:pointer}
 .cover .big{color:#fff;font-size:clamp(18px,3.6cqw,66px);font-weight:900;text-align:center;padding:0 4cqw;word-break:keep-all}
 .cover .small{color:#c9d1ee;font-size:clamp(11px,1.6cqw,28px)}
+.cover .by{color:#9fb0e8;font-size:clamp(11px,1.5cqw,26px);margin-top:-.4cqw}
+.cover .rec{color:#ffd43b;font-size:clamp(11px,1.45cqw,26px);font-weight:700;min-height:1em}
+.cover .reset{background:none;border:0;color:rgba(255,255,255,.45);font-size:clamp(10px,1.2cqw,22px);text-decoration:underline;margin-top:.4cqw}
+.cover .reset:hover{color:#fff}
+.ending .btns2{display:flex;gap:1.2cqw;margin-top:1.4cqw}
+.ending .btns2 button{margin-top:0}
+.ending button.sub{background:rgba(255,255,255,.14)}
+.ending .doneNote{color:#9ee6b4;font-size:clamp(10px,1.3cqw,22px);font-weight:700}
+.complete{background:radial-gradient(ellipse at 50% 30%,#2a2f6b,#0b0d1f 70%);gap:.9cqw}
+.complete > *{opacity:0;transform:translateY(1.2cqw);animation:rise .7s forwards}
+@keyframes rise{to{opacity:1;transform:none}}
+.complete .lab{color:#ffd43b;letter-spacing:.8cqw;font-weight:900;font-size:clamp(12px,1.8cqw,32px)}
+.complete .head{color:#fff;font-size:clamp(18px,3.4cqw,62px);font-weight:900;text-align:center;word-break:keep-all}
+.complete .gt{color:#c9d1ee;font-size:clamp(12px,1.9cqw,34px);font-weight:700}
+.complete .by{color:#9fb0e8;font-size:clamp(11px,1.5cqw,26px)}
+.complete ul{list-style:none;margin:.6cqw 0;padding:1.2cqw 2.6cqw;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.15);border-radius:1.2cqw;display:grid;grid-template-columns:repeat(2,auto);gap:.5cqw 3cqw}
+.complete li{color:#fff;font-size:clamp(11px,1.5cqw,26px)}
+.complete li.no{color:rgba(255,255,255,.35)}
+.complete li.fin{color:#ffd43b;font-weight:800}
+.complete .pc{color:#c9d1ee;font-size:clamp(10px,1.3cqw,22px)}
+.complete .btns2{display:flex;gap:1.2cqw;margin-top:.8cqw}
+.complete button{border:0;border-radius:99px;padding:1cqw 3cqw;background:#4c6ef5;color:#fff;font-size:clamp(12px,1.6cqw,28px);font-weight:700}
+.complete button.sub{background:rgba(255,255,255,.14)}
+/* 따라 하기 */
+#lesson{display:none;border-bottom:1px solid var(--line);background:#f7f9ff;max-height:46%;flex-direction:column;flex:none}
+body.learn #lesson{display:flex}
+body.learn .makeonly{display:none}
+body:not(.learn) .learnonly{display:none}
+.lhead{display:flex;align-items:center;gap:10px;padding:12px 16px 4px}
+.lhead .stp{background:var(--accent);color:#fff;border-radius:99px;font-size:12px;font-weight:800;padding:3px 10px;white-space:nowrap}
+.lhead b{font-size:16px;flex:1}
+.lbody{overflow:auto;padding:4px 16px 8px;font-size:14px;line-height:1.7;color:#2c3244}
+.lbody p{margin:0 0 6px}
+.lbody code{font-family:var(--mono);background:#e8edff;color:#28348a;border-radius:4px;padding:1px 5px;font-size:13px}
+.lmis{margin:0 16px 8px;padding:9px 12px;border-radius:10px;background:#fff7e0;border:1px solid #f3dc9a;font-size:14px;line-height:1.6}
+.lmis.ok{background:#e9f8ef;border-color:#a9dfbf}
+.lmis .tag{font-weight:800;color:#b07800;margin-right:6px}
+.lmis.ok .tag{color:var(--green)}
+.lnav{display:flex;align-items:center;gap:6px;padding:0 16px 10px}
+.lnav .dots{flex:1;display:flex;gap:5px;justify-content:center}
+.lnav .dots span{width:22px;height:22px;border-radius:50%;background:#e1e5f0;color:#6b7386;font-size:11px;font-weight:800;display:flex;align-items:center;justify-content:center;cursor:pointer}
+.lnav .dots span.done{background:#c9efd8;color:var(--green)}
+.lnav .dots span.cur{background:var(--accent);color:#fff}
+.lnav .btn{padding:6px 10px;font-size:13px}
+#pick .opts{display:flex;flex-direction:column;gap:8px;margin-bottom:12px}
+#pick .opts button{text-align:left;padding:12px 14px;border:1px solid var(--line);border-radius:10px;background:#fff;font-size:15px;font-weight:700}
+#pick .opts button small{display:block;font-weight:500;color:var(--sub);font-size:13px;margin-top:3px}
+#pick .opts button:hover{border-color:var(--accent);background:var(--accent2)}
 .cover .play{width:8cqw;height:8cqw;border-radius:50%;background:#4c6ef5;display:flex;align-items:center;justify-content:center;color:#fff;font-size:3.4cqw;margin-top:1cqw;box-shadow:0 0 0 1.2cqw rgba(76,110,245,.25)}
 .errbar{z-index:7;position:absolute;left:0;right:0;top:0;background:rgba(214,51,74,.95);color:#fff;font-size:clamp(12px,1.6cqw,28px);padding:.9cqw 2cqw;display:none;font-weight:600}
 .errbar.on{display:block}
@@ -157,16 +205,23 @@ body.file .webonly{display:none}
   <button class="hb" id="bVoice" title="대사 읽어 주기 켜기/끄기">🔊 목소리 켬</button>
   <button class="hb" id="bFull" title="게임 화면 크게 보기">⛶ 크게 보기</button>
   <div class="sp"></div>
-  <button class="hb edonly" id="bSave">💾 게임 파일로 저장</button>
-  <button class="hb edonly webonly" id="bLoad">📂 불러오기</button>
-  <button class="hb edonly webonly" id="bNew">새로 만들기</button>
-  <button class="hb edonly webonly" id="bSample">예시 게임</button>
+  <button class="hb edonly webonly" id="bLearn">📘 따라 하기</button>
+  <button class="hb edonly makeonly" id="bSave">💾 게임 파일로 저장</button>
+  <button class="hb edonly webonly makeonly" id="bLoad">📂 불러오기</button>
+  <button class="hb edonly webonly makeonly" id="bNew">새로 만들기</button>
+  <button class="hb edonly webonly makeonly" id="bSample">예시 게임</button>
   <button class="hb playonly" id="bCode">코드 보기</button>
   <input type="file" id="fLoad" accept=".html,.htm" hidden>
 </header>
 
 <main>
   <section id="left">
+    <div id="lesson">
+      <div class="lhead"><span class="stp" id="lStep">1 / 10</span><b id="lTitle"></b></div>
+      <div class="lbody" id="lBody"></div>
+      <div class="lmis" id="lMis"></div>
+      <div class="lnav"><button class="btn" id="lPrev">◀ 이전</button><div class="dots" id="lDots"></div><button class="btn" id="lReset" title="이 단계의 처음 코드로 되돌려요">↺ 처음 코드</button><button class="btn pri" id="lNext">다음 ▶</button></div>
+    </div>
     <div class="tabs">
       <button class="tab on" data-t="code">코드</button>
       <button class="tab" data-t="assets">내 자료</button>
@@ -216,7 +271,8 @@ body.file .webonly{display:none}
         <div class="ov" id="choice"></div>
         <div class="ov" id="inbox"></div>
         <div class="ov ending" id="ending"></div>
-        <div class="ov cover on" id="cover"><div class="big" id="coverTitle">파이썬으로 만드는 이야기 게임</div><div class="small" id="coverSub">▶ 실행을 누르면 게임이 시작돼요</div><div class="play">▶</div></div>
+        <div class="ov cover on" id="cover"><div class="big" id="coverTitle">파이썬으로 만드는 이야기 게임</div><div class="by" id="coverBy"></div><div class="play">▶</div><div class="small" id="coverSub">화면을 누르면 새 게임이 시작돼요</div><div class="rec" id="coverRec"></div><button class="reset" id="coverReset">엔딩 기록 지우기</button></div>
+        <div class="ov complete" id="complete"></div>
         <div class="errbar" id="errbar"></div>
       </div>
     </div>
@@ -224,6 +280,7 @@ body.file .webonly{display:none}
   </section>
 </main>
 
+<div id="pick" class="modalwrap" style="position:fixed;inset:0;background:rgba(10,14,30,.45);display:none;align-items:center;justify-content:center;z-index:50"><div class="box" style="background:#fff;border-radius:14px;padding:22px 24px;width:min(480px,92vw)"><h4 id="pT" style="margin:0 0 8px;font-size:17px"></h4><p id="pP" style="margin:0 0 14px;color:var(--sub);font-size:14px;line-height:1.6;white-space:pre-line"></p><div class="opts" id="pO"></div><div style="text-align:right"><button class="btn" id="pC">취소</button></div></div></div>
 <div id="modal"><div class="box"><h4 id="mT"></h4><p id="mP"></p><input id="mI"><div class="act" id="mA"></div></div></div>
 <div class="toast" id="toast"></div>
 
@@ -386,9 +443,13 @@ def 표시지우기(이름=None):
     _add("hud", "" if 이름 is None else _글(이름), None)
 
 
-def 엔딩(제목="끝"):
-    _add("end", _글(제목))
+def 엔딩(제목="끝", 최종=False):
+    _add("end", _글(제목), bool(최종))
     raise _게임끝()
+
+
+def 만든이(이름):
+    _add("credit", _글(이름))
 
 
 def _print(*a, sep=" ", end="\n", **k):
@@ -478,14 +539,14 @@ def _줄번호(tb):
 
 
 # ---------------- 실행 ----------------
-def _run(code, answers_json, seed, assets_json):
+def _run(code, answers_json, seed, assets_json, got_json="[]"):
     _st.clear()
     _st.update(ev=[], ans=json.loads(answers_json), ai=0, assets=json.loads(assets_json), out=[])
     result = {"status": "end", "error": None}
-    ns = {"__name__": "__main__", "print": _print, "input": 입력}
+    ns = {"__name__": "__main__", "print": _print, "input": 입력, "모은엔딩": list(json.loads(got_json))}
     for k, v in list(globals().items()):
         if k in ("배경", "인물", "인물숨기기", "말하기", "설명", "선택", "입력", "음악", "음악끄기", "효과음",
-                 "목소리", "기다리기", "흔들기", "번쩍", "표시", "표시지우기", "엔딩", "게임오류"):
+                 "목소리", "기다리기", "흔들기", "번쩍", "표시", "표시지우기", "엔딩", "만든이", "게임오류"):
             ns[k] = v
     try:
         obj = compile(code, FILE, "exec")
@@ -526,8 +587,10 @@ def _run(code, answers_json, seed, assets_json):
 <script type="text/plain" id="sample-py"># 예시 게임 : 야자가 끝난 뒤
 # 밤의 학교에 홀로 남은 주인공이 학교를 빠져나가는 이야기예요.
 # 쓰인 문법 : 입력, 변수, if, 리스트, for, while, random
+# 엔딩 4개를 모두 모으면 숨은 엔딩으로 가는 길이 열려요.
 
 import random
+만든이("정보 수업 예시")
 
 # ---------- 1. 준비 ----------
 이름 = 입력("주인공의 이름을 써 주세요.")
@@ -537,6 +600,7 @@ import random
 
 목소리("민준", 높이=1.3, 빠르기=1.1)
 목소리("경비 아저씨", 높이=0.6, 빠르기=0.9)
+목소리("서연", 높이=1.6)
 
 # ---------- 2. 교실 ----------
 배경("교실")
@@ -605,6 +669,19 @@ while 열쇠 == False:
         배경("방송실")
         설명("아무도 없는데 ON AIR 불이 켜져 있다...")
         효과음("심장소리")
+        # 모은엔딩 : 지금까지 모은 엔딩 이름이 들어 있는 리스트
+        if len(모은엔딩) >= 4:
+            답 = 선택("엔딩을 모두 본 사람에게만 보이는 선택지가 있다.", ["마이크에 대고 말을 걸어 본다", "그냥 지나간다"])
+            if 답 == "마이크에 대고 말을 걸어 본다":
+                말하기(이름, "거기... 누구 있어요?")
+                효과음("문소리")
+                인물("학생2", "왼쪽")
+                말하기("서연", "깜짝이야! 방송부 서연이야. 내일 아침 방송 연습하다 늦어졌어.")
+                말하기("서연", "아까 복도를 지나간 그림자도 나였어. 놀랐다면 미안해!")
+                말하기("서연", "열쇠는 내가 갖고 있어. 같이 나가자.")
+                음악("잔잔")
+                효과음("성공")
+                엔딩("ON AIR의 비밀", 최종=True)
     else:
         배경("검정")
         if "손전등" in 가방:
@@ -658,6 +735,135 @@ else:
     말하기("경비 아저씨", "늦었으니 얼른 집에 가거라. 다음엔 꼭 시간 맞춰 나오고.")
     엔딩("무사히 집으로")
 </script>
+<script type="text/plain" id="sample2-py"># 예시 게임 : 불이 났어요! 화재 대피 훈련
+# 목적 : 학교에서 불이 났을 때 해야 할 행동을 직접 골라 보며 익혀요.
+# 사용자 : 우리 학교 1학년 학생
+# 참고 : 소방청 화재 대피 요령 (실제 대피 경로는 우리 학교 대피 계획을 따라요)
+# 쓰인 문법 : 변수, 리스트, if, while, for, not in, len
+
+만든이("정보 수업 예시")
+
+안전점수 = 100
+실수 = []          # 틀린 행동을 모아 두었다가 마지막에 되짚어 봐요
+
+목소리("선생님", 높이=1.1)
+목소리("소방관", 높이=0.7, 빠르기=0.95)
+목소리("친구", 높이=1.4, 빠르기=1.1)
+
+# ---------- 1. 수업 중 경보가 울려요 ----------
+배경("낮교실")
+음악("잔잔")
+인물("선생님", "가운데")
+말하기("선생님", "자, 오늘은 for 반복문을 복습해 볼게요.")
+음악끄기()
+효과음("화재경보")
+흔들기()
+설명("갑자기 화재 경보가 요란하게 울리기 시작했다!")
+표시("안전 점수", 안전점수)
+
+# 정답을 고를 때까지 다시 묻기 (while)
+답 = ""
+while 답 != "선생님 지시에 따라 바로 대피할 준비를 한다":
+    답 = 선택("가장 먼저 해야 할 일은?", ["훈련이겠지, 하던 공부를 계속한다",
+                                         "가방과 휴대폰부터 챙긴다",
+                                         "선생님 지시에 따라 바로 대피할 준비를 한다"])
+    if 답 == "훈련이겠지, 하던 공부를 계속한다":
+        말하기("선생님", "경보가 울리면 실제 상황이라고 생각하고 바로 움직여야 해요.")
+        if "경보를 무시했어요" not in 실수:
+            실수.append("경보를 무시했어요")
+            안전점수 = 안전점수 - 10
+    elif 답 == "가방과 휴대폰부터 챙긴다":
+        말하기("선생님", "물건을 챙기다 보면 대피가 늦어져요. 몸만 빠르게 나가야 해요.")
+        if "물건부터 챙겼어요" not in 실수:
+            실수.append("물건부터 챙겼어요")
+            안전점수 = 안전점수 - 10
+    표시("안전 점수", 안전점수)
+
+말하기("선생님", "좋아요. 옷소매나 젖은 수건으로 코와 입을 막고, 줄을 서서 나가요.")
+
+# ---------- 2. 연기가 찬 복도 ----------
+배경("연기복도")
+음악("긴장")
+설명("복도로 나오자 천장 쪽부터 회색 연기가 차오르고 있다.")
+답 = 선택("어떻게 지나갈까?", ["숨을 참고 빠르게 뛰어서 지나간다", "허리를 숙이고 한 손으로 벽을 짚으며 걸어간다"])
+if 답 == "숨을 참고 빠르게 뛰어서 지나간다":
+    효과음("실패")
+    설명("연기를 들이마셔 기침이 터졌다. 앞도 잘 보이지 않는다.")
+    말하기("선생님", "연기는 위쪽부터 차요. 자세를 낮추고 벽을 짚어야 길을 잃지 않아요.")
+    실수.append("연기 속에서 서서 뛰었어요")
+    안전점수 = 안전점수 - 20
+else:
+    설명("낮은 자세로 벽을 따라가니 바닥 쪽 공기가 조금 더 맑았다.")
+표시("안전 점수", 안전점수)
+
+답 = 선택("복도 끝에 엘리베이터와 계단이 있다.", ["엘리베이터를 탄다", "계단으로 내려간다"])
+if 답 == "엘리베이터를 탄다":
+    효과음("실패")
+    말하기("선생님", "멈춰요! 불이 나면 전기가 끊겨 엘리베이터에 갇힐 수 있어요.")
+    말하기("선생님", "엘리베이터 통로는 굴뚝처럼 연기가 모이는 곳이기도 해요.")
+    실수.append("엘리베이터를 타려고 했어요")
+    안전점수 = 안전점수 - 20
+    설명("발길을 돌려 계단으로 향했다.")
+표시("안전 점수", 안전점수)
+
+# ---------- 3. 계단 문 앞 ----------
+배경("계단")
+설명("아래층으로 내려가는 문 앞. 손잡이를 잡으려는데 손잡이가 뜨겁다!")
+답 = 선택("어떻게 할까?", ["그래도 빨리 문을 연다", "문을 열지 않고 반대쪽 계단으로 간다"])
+if 답 == "그래도 빨리 문을 연다":
+    효과음("쾅")
+    번쩍("주황")
+    흔들기()
+    설명("문을 열자 뜨거운 연기가 확 밀려 들어왔다!")
+    말하기("선생님", "손잡이가 뜨거우면 문 너머에 불이 있다는 뜻이에요. 다른 길로 가야 해요.")
+    실수.append("뜨거운 문을 열었어요")
+    안전점수 = 안전점수 - 20
+else:
+    설명("반대쪽 계단으로 돌아가 1층까지 무사히 내려왔다.")
+표시("안전 점수", 안전점수)
+
+# ---------- 4. 대피 장소 ----------
+배경("운동장")
+음악끄기()
+효과음("사이렌")
+인물숨기기()
+인물("선생님", "왼쪽")
+설명("운동장 대피 장소에 반 친구들이 모였다. 멀리서 소방차 소리가 들린다.")
+인물("학생2", "오른쪽")
+말하기("친구", "어떡해, 필통을 교실에 두고 왔어. 금방 갔다 오면 되겠지?")
+답 = 선택("친구에게 뭐라고 할까?", ["같이 빨리 갔다 오자", "다시 들어가면 안 돼. 선생님께 말씀드리자"])
+if 답 == "같이 빨리 갔다 오자":
+    효과음("실패")
+    말하기("선생님", "안 돼요! 한번 나온 건물에는 불이 꺼질 때까지 절대 다시 들어가지 않아요.")
+    실수.append("물건을 가지러 다시 들어가려 했어요")
+    안전점수 = 안전점수 - 20
+else:
+    말하기("선생님", "잘했어요. 물건보다 사람이 먼저예요. 지금부터 인원을 확인할게요.")
+표시("안전 점수", 안전점수)
+
+# ---------- 5. 소방관과 되짚어 보기 ----------
+인물숨기기()
+인물("소방관", "가운데")
+말하기("소방관", "모두 수고했어요. 오늘 훈련을 함께 되짚어 볼까요?")
+if len(실수) == 0:
+    말하기("소방관", "실수가 하나도 없었어요. 실제 상황에서도 이렇게만 하면 돼요!")
+else:
+    말하기("소방관", f"아쉬운 행동이 {len(실수)}가지 있었어요.")
+    for 내용 in 실수:
+        설명(f"· {내용}")
+    말하기("소방관", "다음 훈련에서는 이 부분을 꼭 기억해 주세요.")
+
+설명(f"최종 안전 점수 : {안전점수}점")
+if 안전점수 == 100:
+    음악("잔잔")
+    효과음("성공")
+    엔딩("우리 반 안전 지킴이")
+elif 안전점수 >= 70:
+    음악("잔잔")
+    엔딩("무사히 대피 완료")
+else:
+    엔딩("한 번 더 훈련이 필요해요")
+</script>
 <script type="text/plain" id="starter-py"># 게임 제목 :
 # 누구에게, 어떤 경험을 주는 이야기인가요? :
 
@@ -683,11 +889,12 @@ const BASE = (DATA && DATA.base && location.protocol === "file:") ? DATA.base : 
 const PYODIDE_CDN = "https://cdn.jsdelivr.net/npm/pyodide@314.0.8/";
 const BUILTIN = {
   "교실": "jpg", "복도": "jpg", "과학실": "jpg", "방송실": "jpg", "계단": "jpg", "교문": "jpg",
-  "학생1": "png", "학생2": "png", "경비원": "png", "그림자": "png",
+  "낮교실": "jpg", "연기복도": "jpg", "운동장": "jpg",
+  "학생1": "png", "학생2": "png", "경비원": "png", "그림자": "png", "선생님": "png", "소방관": "png",
   "잔잔": "mp3", "긴장": "mp3", "종소리": "mp3", "발소리": "mp3", "문소리": "mp3",
-  "심장소리": "mp3", "쾅": "mp3", "성공": "mp3", "실패": "mp3"
+  "심장소리": "mp3", "쾅": "mp3", "성공": "mp3", "실패": "mp3", "화재경보": "mp3", "사이렌": "mp3"
 };
-const BUILTIN_DESC = {"잔잔":"음악","긴장":"음악","종소리":"효과음","발소리":"효과음","문소리":"효과음","심장소리":"효과음","쾅":"효과음","성공":"효과음","실패":"효과음"};
+const BUILTIN_DESC = {"잔잔":"음악","긴장":"음악","종소리":"효과음","발소리":"효과음","문소리":"효과음","심장소리":"효과음","쾅":"효과음","성공":"효과음","실패":"효과음","화재경보":"효과음","사이렌":"효과음"};
 const typeOfExt = e => e === "mp3" ? "audio" : "image";
 const builtinURL = n => BASE + "basic/" + encodeURIComponent(n) + "." + BUILTIN[n];
 const sleep = ms => new Promise(r => setTimeout(r, ms));
@@ -861,7 +1068,10 @@ const HELP = [
     ['표시("용기", 용기)', '화면 왼쪽 위에 이름과 값을 띄워요. 값이 바뀌면 다시 불러 주세요.'],
     ['표시지우기("용기")', '띄운 값을 지워요. 괄호 안을 비우면 모두 지워요.']]],
   ["끝내기", [
-    ['엔딩("용감한 탈출")', '게임을 끝내고 엔딩 이름을 보여 줘요. 모은 엔딩 수도 함께 나와요.']]],
+    ['엔딩("용감한 탈출")', '게임을 끝내고 엔딩 이름을 보여 줘요. 엔딩은 자동으로 모이고, 모두 모으면 완료 화면이 나와요.'],
+    ['엔딩("진짜 탈출", 최종=True)', '마지막 엔딩으로 정해요. 이 엔딩에 도착하면 바로 완료 화면이 나와요.'],
+    ['if len(모은엔딩) >= 3:\n    설명("엔딩을 3개 이상 본 사람만 보는 장면")', '모은엔딩에는 지금까지 모은 엔딩 이름이 리스트로 들어 있어요. 숨은 장면이나 숨은 엔딩을 만들 때 써요.'],
+    ['만든이("1학년 3반 홍길동")', '타이틀 화면과 완료 화면에 만든 사람 이름이 나와요.']]],
   ["파이썬 문법도 그대로", [
     ['용기 = 용기 + 10', '변수에 값을 넣고 바꿀 수 있어요.'],
     ['가방 = []\n가방.append("손전등")\nif "손전등" in 가방:\n    설명("손전등이 있다!")', '리스트에 물건을 넣고, in으로 들어 있는지 확인해요.'],
@@ -896,7 +1106,8 @@ function setErrLine(l) { errLine = l; hl.style.display = l ? "block" : "none"; r
 function gotoLine(l) {
   showTab("code"); const lines = ta.value.split("\n"); let p = 0;
   for (let i = 0; i < l - 1 && i < lines.length; i++) p += lines[i].length + 1;
-  ta.focus(); ta.setSelectionRange(p, p + (lines[l - 1] || "").length);
+  const end = p + (lines[l - 1] || "").length;
+  ta.focus(); ta.setSelectionRange(end, end);
   ta.scrollTop = Math.max(0, (l - 6) * 22); syncScroll();
 }
 function insertText(s) { ta.focus(); if (!document.execCommand("insertText", false, s)) ta.setRangeText(s, ta.selectionStart, ta.selectionEnd, "end"); onEdit(); }
@@ -936,7 +1147,7 @@ function onEdit() {
   renderGutter(); if (errLine) setErrLine(null);
   if (PLAY) return;
   $("#saveState").textContent = "저장 중..."; clearTimeout(saveT);
-  saveT = setTimeout(() => { try { localStorage.setItem("py-story-code", ta.value); $("#saveState").textContent = "자동 저장됨"; } catch (e) { $("#saveState").textContent = "저장 공간이 부족해요"; } }, 500);
+  saveT = setTimeout(() => { try { localStorage.setItem(codeKey(), ta.value); $("#saveState").textContent = "자동 저장됨"; } catch (e) { $("#saveState").textContent = "저장 공간이 부족해요"; } }, 500);
 }
 ta.addEventListener("input", onEdit);
 ta.addEventListener("scroll", syncScroll);
@@ -970,7 +1181,7 @@ const POS = { "왼쪽": 20, "가운데": 50, "오른쪽": 80 };
 function resetStage() {
   $("#bgA").className = "bg"; $("#bgB").className = "bg"; $("#chars").innerHTML = ""; S.slots = {};
   $("#hud").innerHTML = ""; S.hud = {}; S.voices = {};
-  $("#dlg").className = "dlg"; ["#choice", "#inbox", "#ending", "#cover"].forEach(s => $(s).classList.remove("on"));
+  $("#dlg").className = "dlg"; ["#choice", "#inbox", "#ending", "#cover", "#complete"].forEach(s => $(s).classList.remove("on"));
   $("#errbar").classList.remove("on"); stopMusic(); speechSynthesis.cancel();
 }
 function setBg(v) {
@@ -1063,26 +1274,80 @@ function askInput(q) {
 function shake() { const s = $("#screen"); s.classList.remove("shake"); void s.offsetWidth; s.classList.add("shake"); }
 function flash(col) { const f = $("#flash"); f.style.background = col; f.classList.remove("go"); void f.offsetWidth; f.classList.add("go"); }
 
-/* 엔딩 모으기 */
-function endingNames(code) { const set = []; const re = /엔딩\(\s*["']([^"'{}]+)["']\s*\)/g; let m; while ((m = re.exec(code))) if (!set.includes(m[1])) set.push(m[1]); return set; }
+/* 엔딩 모으기 · 타이틀 · 완료 화면 */
+function endingNames(code) { const set = []; const re = /엔딩\(\s*["']([^"'{}]+)["']/g; let m; while ((m = re.exec(code))) if (!set.includes(m[1])) set.push(m[1]); return set; }
+function finalNames(code) { const set = []; const re = /엔딩\(\s*["']([^"'{}]+)["']\s*,\s*최종\s*=\s*True/g; let m; while ((m = re.exec(code))) set.push(m[1]); return set; }
+function makerOf(code) { const m = code.match(/만든이\(\s*["']([^"']+)["']/); return m ? m[1] : ""; }
 function hashStr(s) { let h = 0; for (const c of s) h = (h * 31 + c.charCodeAt(0)) | 0; return (h >>> 0).toString(36); }
-function showEnding(title, code) {
-  const all = endingNames(code); const key = "py-story-end-" + hashStr(all.join("|"));
-  let got = []; try { got = JSON.parse(localStorage.getItem(key) || "[]"); } catch (e) {}
-  if (title && !got.includes(title)) got.push(title);
-  try { localStorage.setItem(key, JSON.stringify(got)); } catch (e) {}
+function recKey(code) { return "py-story-end-" + hashStr(gameTitleOf(code) + "|" + endingNames(code).join("|")); }
+function getRec(code) { try { const r = JSON.parse(localStorage.getItem(recKey(code)) || "null"); if (Array.isArray(r)) return { got: r, plays: 0, done: false }; return r || { got: [], plays: 0, done: false }; } catch (e) { return { got: [], plays: 0, done: false }; } }
+function setRec(code, r) { try { localStorage.setItem(recKey(code), JSON.stringify(r)); } catch (e) {} }
+function showTitle() {
+  resetStage();
+  const code = ta.value, all = endingNames(code), rec = getRec(code);
+  const learnT = (typeof MODE !== "undefined" && MODE === "learn") ? `${LI + 1}단계 · ${LESSONS[LI].t}` : "";
+  $("#coverTitle").textContent = learnT || gameTitleOf(code) || (PLAY && DATA.title) || "파이썬으로 만드는 이야기 게임";
+  const by = makerOf(code); $("#coverBy").textContent = by ? "만든 사람 · " + by : "";
+  const n = all.filter(x => rec.got.includes(x)).length;
+  $("#coverRec").textContent = all.length > 1 && rec.plays ? (rec.done ? `✓ 엔딩 ${n} / ${all.length} 모두 모았어요` : `모은 엔딩 ${n} / ${all.length}`) : "";
+  $("#coverReset").style.display = rec.plays && all.length ? "" : "none";
+  $("#cover").classList.add("on");
+}
+$("#coverReset").onclick = async e => {
+  e.stopPropagation();
+  if (!await modal({ title: "엔딩 기록 지우기", text: "모은 엔딩과 플레이 횟수가 지워지고, 처음 하는 것처럼 새로 시작해요.", ok: "지우기" })) return;
+  try { localStorage.removeItem(recKey(ta.value)); } catch (er) {}
+  showTitle(); toast("엔딩 기록을 지웠어요");
+};
+function endBtn(label, cls, fn) { const b = document.createElement("button"); b.textContent = label; if (cls) b.className = cls; b.onclick = e => { e.stopPropagation(); fn(); }; return b; }
+function showEnding(title, isFinal, code) {
+  const all = endingNames(code), rec = getRec(code);
+  if (title && !rec.got.includes(title)) rec.got.push(title);
+  rec.plays = (rec.plays || 0) + 1;
+  const allNow = all.length > 1 && all.every(n => rec.got.includes(n));
+  const firstComplete = allNow && !rec.done;
+  const goComplete = isFinal || firstComplete;
+  if (allNow || isFinal) rec.done = true;
+  setRec(code, rec);
   const ov = $("#ending"); ov.innerHTML = "";
-  const lab = document.createElement("div"); lab.className = "lab"; lab.textContent = "ENDING";
+  const lab = document.createElement("div"); lab.className = "lab"; lab.textContent = isFinal ? "FINAL ENDING" : "ENDING";
   const tt = document.createElement("div"); tt.className = "tt"; tt.textContent = title || "끝";
   ov.append(lab, tt);
   if (all.length > 1) {
-    const col = document.createElement("div"); col.className = "col"; col.textContent = `모은 엔딩 ${all.filter(n => got.includes(n)).length} / ${all.length}`;
+    const col = document.createElement("div"); col.className = "col"; col.textContent = `모은 엔딩 ${all.filter(n => rec.got.includes(n)).length} / ${all.length}`;
     const chips = document.createElement("div"); chips.className = "chips";
-    all.forEach(n => { const s = document.createElement("span"); const has = got.includes(n); s.className = n === title ? "now" : has ? "" : "no"; s.textContent = has ? n : "???"; chips.append(s); });
+    all.forEach(n => { const s = document.createElement("span"); const has = rec.got.includes(n); s.className = n === title ? "now" : has ? "" : "no"; s.textContent = has ? n : "???"; chips.append(s); });
     ov.append(col, chips);
   }
-  const b = document.createElement("button"); b.textContent = "↺ 처음부터 다시"; b.onclick = e => { e.stopPropagation(); startGame(); };
-  ov.append(b); $("#dlg").classList.remove("on"); ov.classList.add("on");
+  const row = document.createElement("div"); row.className = "btns2";
+  if (goComplete) row.append(endBtn("다음 ▶", "", () => showComplete(isFinal, code)));
+  else {
+    if (rec.done) { const d = document.createElement("div"); d.className = "doneNote"; d.textContent = "✓ 이미 모든 엔딩을 모았어요"; ov.append(d); }
+    row.append(endBtn("↺ 다시 하기", "", () => startGame()), endBtn("타이틀로", "sub", () => showTitle()));
+  }
+  ov.append(row); $("#dlg").classList.remove("on"); ov.classList.add("on");
+}
+function showComplete(isFinal, code) {
+  const all = endingNames(code), fin = finalNames(code), rec = getRec(code);
+  const ov = $("#complete"); ov.innerHTML = "";
+  const add = (tag, cls, text, delay) => { const el = document.createElement(tag); if (cls) el.className = cls; if (text !== null) el.textContent = text; el.style.animationDelay = delay + "s"; ov.append(el); return el; };
+  add("div", "lab", "THE END", 0.1);
+  add("div", "head", isFinal ? "마지막 엔딩까지 도착했어요!" : "모든 엔딩을 모았어요!", 0.5);
+  const gt = gameTitleOf(code) || (PLAY && DATA.title) || ""; if (gt) add("div", "gt", gt, 0.9);
+  const by = makerOf(code); if (by) add("div", "by", "만든 사람 · " + by, 1.1);
+  if (all.length) {
+    const ul = add("ul", "", null, 1.4);
+    all.forEach(n => { const li = document.createElement("li"); const has = rec.got.includes(n); li.className = has ? (fin.includes(n) ? "fin" : "") : "no"; li.textContent = (has ? "✓ " + n : "??? (아직 못 본 엔딩)") + (has && fin.includes(n) ? " ★" : ""); ul.append(li); });
+  }
+  add("div", "pc", `플레이한 횟수 ${rec.plays || 1}번 · 함께해 주셔서 고마워요`, 1.8);
+  const row = add("div", "btns2", null, 2.2);
+  row.append(endBtn("타이틀로", "", () => { $("#complete").classList.remove("on"); showTitle(); }),
+             endBtn("기록 지우고 새 게임", "sub", async () => {
+               if (!await modal({ title: "새 게임", text: "모은 엔딩 기록을 지우고 처음부터 시작할까요?", ok: "새 게임" })) return;
+               try { localStorage.removeItem(recKey(code)); } catch (e) {}
+               $("#complete").classList.remove("on"); startGame();
+             }));
+  $("#ending").classList.remove("on"); ov.classList.add("on");
 }
 
 /* ---------------- 실행 : 선택할 때마다 처음부터 다시 돌려 같은 지점까지 이어 가요 ---------------- */
@@ -1093,7 +1358,7 @@ const esc = s => String(s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;",
 let printed = 0;
 async function startGame() {
   const code = ta.value; setErrLine(null);
-  G = { token: Symbol(), code, seed: Math.floor(Math.random() * 1e9), answers: [], pos: 0, events: [] };
+  G = { token: Symbol(), code, seed: Math.floor(Math.random() * 1e9), answers: [], pos: 0, events: [], got: getRec(code).got.slice() };
   resetStage(); logClear(); printed = 0;
   const btn = $("#bRun");
   if (!pyP) { btn.disabled = true; btn.textContent = "파이썬 준비 중..."; log("파이썬을 불러오는 중이에요. 처음 한 번만 조금 걸려요.", "hint"); }
@@ -1106,7 +1371,7 @@ async function startGame() {
 async function step(tok) {
   const py = await getPy(); if (tok !== G.token) return;
   let r;
-  try { r = JSON.parse(runFn(G.code, JSON.stringify(G.answers), G.seed, JSON.stringify(assetMap()))); }
+  try { r = JSON.parse(runFn(G.code, JSON.stringify(G.answers), G.seed, JSON.stringify(assetMap()), JSON.stringify(G.got))); }
   catch (e) { log("실행기에 문제가 생겼어요 : " + esc(e.message), "er"); return; }
   if (tok !== G.token) return;
   G.events = r.events; G.status = r.status; G.error = r.error;
@@ -1119,6 +1384,7 @@ async function play(tok) {
     const e = G.events[G.pos], last = G.pos === G.events.length - 1;
     if (e[0] === "choice" || e[0] === "input") {
       if (last && G.status === "need") {
+        checkMission();
         const a = e[0] === "choice" ? await askChoice(e[1], e[2], tok) : await askInput(e[1]);
         if (tok !== G.token) return;
         G.answers.push(a); G.pos++;
@@ -1130,12 +1396,14 @@ async function play(tok) {
     await apply(e, tok); G.pos++;
   }
   if (tok !== G.token) return;
+  checkMission();
   if (G.status === "error") showError(G.error);
   else if (G.status === "end") {
     const lastE = G.events[G.events.length - 1];
     const title = lastE && lastE[0] === "end" ? lastE[1] : null;
+    const isFinal = !!(lastE && lastE[0] === "end" && lastE[2]);
     if (!title) { $("#dlg").classList.remove("on"); }
-    showEnding(title, G.code);
+    showEnding(title, isFinal, G.code);
     log(title ? `엔딩 '${esc(title)}'에 도착했어요.` : "코드의 마지막 줄까지 실행했어요. 엔딩( )을 쓰면 엔딩 이름이 나와요.", "ok");
   }
 }
@@ -1152,7 +1420,7 @@ async function apply(e, tok) {
   else if (k === "shake") shake();
   else if (k === "flash") flash(a);
   else if (k === "hud") setHud(a, b);
-  else if (k === "end") {}
+  else if (k === "end" || k === "credit") {}
 }
 function showError(er) {
   if (!er) return;
@@ -1172,10 +1440,16 @@ $("#cover").onclick = () => startGame();
 $("#bFast").onclick = () => { S.fast = !S.fast; $("#bFast").classList.toggle("on", S.fast); if (S.fast && advance) advance(); };
 $("#bVoice").onclick = () => { S.voiceOn = !S.voiceOn; $("#bVoice").textContent = S.voiceOn ? "🔊 목소리 켬" : "🔇 목소리 끔"; if (!S.voiceOn) speechSynthesis.cancel(); };
 $("#bFull").onclick = () => { const st = $("#stage"); if (document.fullscreenElement) document.exitFullscreen(); else st.requestFullscreen && st.requestFullscreen(); };
-function gameTitle() { const m = ta.value.match(/^#[ \t]*(?:게임[ \t]*제목|예시 게임)[ \t]*:[ \t]*(\S.*)$/m); return m ? m[1].trim() : ""; }
-function updateCover() { const t = gameTitle(); $("#coverTitle").textContent = t || "파이썬으로 만드는 이야기 게임"; if (PLAY && !editing) document.title = t || document.title; }
-$("#bSample").onclick = async () => { if (await modal({ title: "예시 게임 열기", text: "지금 쓰고 있는 코드가 예시 게임으로 바뀌어요.\n필요하면 먼저 '게임 파일로 저장'을 해 두세요.", ok: "열기" })) { setCode($("#sample-py").textContent.trim() + "\n"); resetStage(); $("#cover").classList.add("on"); } };
-$("#bNew").onclick = async () => { if (await modal({ title: "새로 만들기", text: "지금 쓰고 있는 코드가 지워지고 새 틀로 바뀌어요.\n필요하면 먼저 '게임 파일로 저장'을 해 두세요.\n(내 자료는 그대로 남아요.)", ok: "새로 만들기" })) { setCode($("#starter-py").textContent.trim() + "\n"); resetStage(); $("#cover").classList.add("on"); } };
+function gameTitleOf(code) { const m = code.match(/^#[ \t]*(?:게임[ \t]*제목|예시 게임)[ \t]*:[ \t]*(\S.*)$/m); return m ? m[1].trim() : ""; }
+function gameTitle() { return gameTitleOf(ta.value); }
+function updateCover() { if ($("#cover").classList.contains("on")) showTitle(); }
+$("#bSample").onclick = async () => {
+  const i = await pickModal("예시 열기", "지금 쓰고 있는 코드가 예시로 바뀌어요.\n필요하면 먼저 '게임 파일로 저장'을 해 두세요. (내 자료는 그대로 남아요.)",
+    [["야자가 끝난 뒤", "밤의 학교 탈출 게임 · 엔딩 4개와 숨은 엔딩"], ["불이 났어요! 화재 대피 훈련", "안전 교육 프로그램 · 행동을 고르고 해설과 점수로 되짚어 보기"]]);
+  if (i === null) return;
+  setCode($(i === 0 ? "#sample-py" : "#sample2-py").textContent.trim() + "\n"); logClear(); showTitle();
+};
+$("#bNew").onclick = async () => { if (await modal({ title: "새로 만들기", text: "지금 쓰고 있는 코드가 지워지고 새 틀로 바뀌어요.\n필요하면 먼저 '게임 파일로 저장'을 해 두세요.\n(내 자료는 그대로 남아요.)", ok: "새로 만들기" })) { setCode($("#starter-py").textContent.trim() + "\n"); logClear(); showTitle(); } };
 $("#bSave").onclick = async () => {
   const name = await modal({ title: "게임 파일로 저장", text: "파일 하나에 코드와 내 자료가 모두 들어가요.\n이 파일을 제출하거나, 더블클릭해 바로 플레이할 수 있어요.", input: gameTitle() || "내 이야기 게임", ok: "저장" });
   if (!name) return;
@@ -1198,22 +1472,133 @@ $("#fLoad").onchange = async e => {
   if (!await modal({ title: "게임 불러오기", text: `'${d.title}'을(를) 불러올까요?\n지금 쓰고 있는 코드와 내 자료가 이 파일의 것으로 바뀌어요.`, ok: "불러오기" })) return;
   await DB.clear();
   for (const a of d.assets || []) await DB.put({ name: a.name, type: a.type, blob: await dataToBlob(a.data) });
-  await loadMyAssets(); setCode(d.code); resetStage(); $("#cover").classList.add("on"); toast("불러왔어요");
+  await loadMyAssets(); setCode(d.code); logClear(); showTitle(); toast("불러왔어요");
 };
 $("#bCode").onclick = () => { editing = !editing; document.body.classList.toggle("play", !editing); $("#bCode").textContent = editing ? "게임만 보기" : "코드 보기"; $("#bCode").classList.toggle("playonly", !editing); renderGutter(); };
+
+/* ---------------- 따라 하기 (튜토리얼) ---------------- */
+const EV = (c, k) => c.ev.filter(e => e[0] === k);
+const LESSONS = [
+  { t: "첫 장면 만들기",
+    b: "게임 코드는 위에서부터 한 줄씩 실행돼요. `배경( )`으로 장소를 정하고, `설명( )`으로 상황을 보여 주세요.|▶ 실행을 누르고, 게임 화면을 누르면 다음 줄로 넘어가요.",
+    m: "배경을 \"복도\"로 바꾸고, 설명을 한 줄 더 써서 설명이 세 번 나오게 하세요.",
+    code: '# 1. 첫 장면 만들기\n배경("교실")\n설명("6교시가 끝나 가는 교실.")\n설명("창밖으로 첫눈이 내리고 있다.")\n',
+    ok: c => EV(c, "bg").some(e => e[1] === "복도") && EV(c, "say").length >= 3 },
+  { t: "인물과 대사",
+    b: "`인물(\"그림\", \"위치\")`로 인물을 세우고 `말하기(\"이름\", \"대사\")`로 말하게 해요. 위치는 \"왼쪽\", \"가운데\", \"오른쪽\" 중 하나예요.|이름표에 나오는 이름은 그림 이름과 달라도 돼요. 그림 이름은 '내 자료' 탭에서 볼 수 있어요.",
+    m: "학생2를 오른쪽에 세우고, 두 사람이 번갈아 가며 두 번씩 말하게 하세요.",
+    code: '# 2. 인물과 대사\n배경("교실")\n인물("학생1", "왼쪽")\n말하기("민준", "안녕? 나는 민준이야.")\n',
+    ok: c => { const pos = EV(c, "char").map(e => e[2]); const named = EV(c, "say").filter(e => e[1]); return pos.includes("왼쪽") && pos.includes("오른쪽") && named.length >= 4 && new Set(named.map(e => e[1])).size >= 2; } },
+  { t: "변수와 입력",
+    b: "`입력( )`은 플레이어가 쓴 글자를 돌려줘요. 변수에 담아 두면 대사 안에 넣을 수 있어요.|따옴표 앞에 f를 붙이고 `{변수}`라고 쓰면 그 자리에 변수의 값이 들어가요. 예 : `f\"{이름}, 반가워!\"`",
+    m: "좋아하는 과목도 입력받아 변수에 담고, 민준이가 그 과목 이름을 넣어 말하게 하세요.",
+    code: '# 3. 변수와 입력\n이름 = 입력("이름을 써 주세요.")\n배경("교실")\n인물("학생1", "오른쪽")\n말하기("민준", f"{이름}, 반가워!")\n',
+    ok: c => { const ins = c.ans.filter(a => typeof a === "string"); return ins.length >= 2 && EV(c, "say").some(e => e[2].includes(ins[1])); } },
+  { t: "선택과 if",
+    b: "`선택(\"질문\", [보기 리스트])`은 보기를 버튼으로 보여 주고, 고른 보기의 글자를 돌려줘요.|`if 답 == \"간다\":` 다음 줄은 4칸 들여 써요. 들여 쓴 줄만 그 조건일 때 실행돼요. 들여 쓰지 않은 마지막 줄은 어느 쪽을 골라도 실행돼요.",
+    m: "보기를 3개로 늘리고, elif를 써서 세 갈래로 이야기가 나뉘게 하세요.",
+    code: '# 4. 선택과 if\n배경("복도")\n답 = 선택("쉬는 시간이다. 어디로 갈까?", ["매점", "교실"])\nif 답 == "매점":\n    설명("매점으로 뛰어갔다.")\nelse:\n    설명("교실에 남아 엎드렸다.")\n설명("수업 종이 울렸다.")\n',
+    ok: c => EV(c, "choice").some(e => e[2].length >= 3) && /\belif\b/.test(c.code) },
+  { t: "점수 바꾸고 보여 주기",
+    b: "변수의 값은 `체력 = 체력 - 30`처럼 바꿀 수 있어요. `표시(\"체력\", 체력)`을 쓰면 화면 왼쪽 위에 값이 나와요. 값이 바뀌면 표시( )를 다시 불러 주세요.|`if 체력 < 50:`처럼 크기를 비교해 다른 장면을 보여 줄 수도 있어요.",
+    m: "선택을 하나 더 만들어 체력이 늘거나 줄게 하고, 체력이 50보다 작을 때만 나오는 대사를 만드세요.",
+    code: '# 5. 점수 바꾸고 보여 주기\n체력 = 100\n표시("체력", 체력)\n배경("계단")\n답 = 선택("4층까지 어떻게 올라갈까?", ["뛰어 올라간다", "천천히 걸어간다"])\nif 답 == "뛰어 올라간다":\n    체력 = 체력 - 30\n    설명("숨이 턱까지 찼다.")\n표시("체력", 체력)\n설명(f"남은 체력 : {체력}")\n',
+    ok: c => EV(c, "choice").length >= 2 && /if\s+[^\n:]*[<>]/.test(c.code) && EV(c, "hud").length >= 3 },
+  { t: "리스트와 for",
+    b: "`가방 = []`처럼 빈 리스트를 만들고 `가방.append(\"손전등\")`으로 물건을 넣어요.|`for 물건 in 가방:`은 리스트 안의 값을 하나씩 꺼내 반복해요. `if \"열쇠\" in 가방:`으로 물건이 들어 있는지도 확인할 수 있어요.",
+    m: "물건을 2개 더 넣어 for로 세 개가 모두 나오게 하고, \"열쇠\"가 가방에 있을 때만 나오는 대사를 만드세요.",
+    code: '# 6. 리스트와 for\n가방 = []\n배경("과학실")\n가방.append("손전등")\n설명("실험대 위에서 손전등을 주웠다.")\n설명("가방을 열어 보았다.")\nfor 물건 in 가방:\n    설명(f"가방 속 : {물건}")\n',
+    ok: c => (c.code.match(/\.append\(/g) || []).length >= 3 && /for\s+\S+\s+in\s+/.test(c.code) && /if\s+["']열쇠["']\s+in\s+/.test(c.code) },
+  { t: "while로 다시 묻기",
+    b: "`while 조건:`은 조건이 참인 동안 계속 반복해요. 정답을 고를 때까지 다시 묻는 퀴즈를 만들 때 좋아요.|반복할 때마다 숫자를 1씩 늘리면 몇 번 만에 맞혔는지 셀 수 있어요.",
+    m: "틀린 횟수를 세는 변수를 만들어, 마지막에 \"몇 번 만에 맞혔어!\"처럼 횟수를 넣어 말하게 하세요.",
+    code: '# 7. while로 다시 묻기\n배경("교실")\n인물("학생2", "오른쪽")\n말하기("서연", "퀴즈! 파이썬에서 \'같다\'를 비교하는 기호는?")\n답 = ""\nwhile 답 != "==":\n    답 = 선택("정답은?", ["=", "==", "!="])\n    if 답 != "==":\n        말하기("서연", "땡! 다시 골라 봐.")\n말하기("서연", "딩동댕! 정답이야.")\n',
+    ok: c => /while/.test(c.code) && EV(c, "say").some(e => /\d+\s*번/.test(e[2])) && c.st === "end" },
+  { t: "소리와 연출",
+    b: "`음악( )`은 배경 음악을 반복해서 틀고, `효과음( )`은 한 번 들려줘요. `흔들기()`, `번쩍()`, `기다리기(2)`로 긴장감을 더할 수 있어요.|`목소리(\"민준\", 높이=1.3)`을 쓰면 그 인물의 대사를 컴퓨터 목소리로 읽어 줘요. 위쪽 🔊 버튼이 켜져 있는지 확인하세요.",
+    m: "번쩍( )이나 기다리기( )를 더해 더 긴장되는 장면을 만들고, 장면이 끝나면 음악을 다른 음악으로 바꾸세요.",
+    code: '# 8. 소리와 연출\n배경("복도")\n음악("긴장")\n목소리("민준", 높이=1.3)\n인물("학생1", "왼쪽")\n말하기("민준", "방금... 무슨 소리 들었어?")\n효과음("쾅")\n흔들기()\n',
+    ok: c => EV(c, "music").length >= 2 && (EV(c, "flash").length + EV(c, "wait").length) >= 1 && EV(c, "sfx").length >= 1 },
+  { t: "엔딩과 무작위",
+    b: "`엔딩(\"이름\")`을 만나면 게임이 끝나요. 엔딩은 자동으로 모이고, 모두 모으면 완료 화면이 나와요.|`random.choice(리스트)`나 `random.randint(1, 3)`을 쓰면 할 때마다 결과가 달라져요. 맨 위에 `import random`을 꼭 써 주세요.",
+    m: "엔딩을 3개 이상으로 늘리고 여러 번 실행해서 엔딩을 모두 모아 완료 화면을 확인하세요.",
+    code: '# 9. 엔딩과 무작위\nimport random\n배경("교문")\n설명("교문 앞에서 동전을 던졌다.")\n동전 = random.choice(["앞면", "뒷면"])\n설명(f"{동전}이 나왔다!")\nif 동전 == "앞면":\n    엔딩("떡볶이 먹으러 간다")\nelse:\n    엔딩("곧장 집으로")\n',
+    ok: c => endingNames(c.code).length >= 3 && c.st === "end" },
+  { t: "내 자료 쓰기",
+    b: "'내 자료' 탭에서 직접 찍은 사진이나 그린 그림을 올리고, 🎙 녹음하기로 목소리를 녹음해 보세요.|카드 아래 이름 칸의 이름을 코드에 그대로 써요. 다른 사람이 만든 자료를 쓸 때는 출처를 주석(#)으로 남겨 주세요.",
+    m: "내가 올린 그림이나 녹음을 하나 이상 써서 실행하세요.",
+    code: '# 10. 내 자료 쓰기\n# 내 자료 탭에서 사진을 올리고, 아래 "교실"을 그 이름으로 바꿔 보세요.\n배경("교실")\n설명("우리 학교의 진짜 모습!")\n# 녹음했다면 효과음("녹음1")처럼 쓸 수 있어요.\n',
+    ok: c => c.ev.some(e => ["bg", "char", "sfx", "music"].includes(e[0]) && MY[e[1]]) }
+];
+let MODE = "make", LI = 0;
+try { LI = Math.min(LESSONS.length - 1, +localStorage.getItem("py-story-learn-at") || 0); } catch (e) {}
+function codeKey() { return MODE === "make" ? "py-story-code" : "py-story-learn-" + LI; }
+function learnDone() { try { return JSON.parse(localStorage.getItem("py-story-learn-done") || "[]"); } catch (e) { return []; } }
+function lessonHTML(txt) { return txt.split("|").map(p => "<p>" + esc(p).replace(/`([^`]+)`/g, "<code>$1</code>") + "</p>").join(""); }
+function renderLesson() {
+  const L = LESSONS[LI], done = learnDone();
+  $("#lStep").textContent = `${LI + 1} / ${LESSONS.length}`; $("#lTitle").textContent = L.t;
+  $("#lBody").innerHTML = lessonHTML(L.b);
+  const ok = done.includes(LI);
+  $("#lMis").className = "lmis" + (ok ? " ok" : "");
+  $("#lMis").innerHTML = `<span class="tag">${ok ? "✓ 미션 성공" : "미션"}</span>` + esc(L.m);
+  $("#lDots").innerHTML = "";
+  LESSONS.forEach((_, i) => { const d = document.createElement("span"); d.textContent = i + 1; d.className = i === LI ? "cur" : done.includes(i) ? "done" : ""; d.onclick = () => gotoLesson(i); $("#lDots").append(d); });
+  $("#lPrev").disabled = LI === 0;
+  $("#lNext").textContent = LI === LESSONS.length - 1 ? "내 게임 만들기 ▶" : "다음 ▶";
+}
+function loadBuffer() {
+  let saved = null; try { saved = localStorage.getItem(codeKey()); } catch (e) {}
+  if (MODE === "make") ta.value = saved || ($("#sample-py").textContent.trim() + "\n");
+  else ta.value = saved || LESSONS[LI].code;
+  ta.scrollTop = 0; setErrLine(null); renderGutter(); showTitle();
+}
+function gotoLesson(i) {
+  LI = i; try { localStorage.setItem("py-story-learn-at", i); } catch (e) {}
+  logClear(); loadBuffer(); renderLesson();
+}
+function setMode(m) {
+  clearTimeout(saveT); try { localStorage.setItem(codeKey(), ta.value); } catch (e) {}
+  MODE = m; document.body.classList.toggle("learn", m === "learn");
+  $("#bLearn").textContent = m === "learn" ? "🛠 내 게임 만들기" : "📘 따라 하기";
+  G.token = null; logClear(); loadBuffer(); showTab("code");
+  if (m === "learn") renderLesson();
+}
+function checkMission() {
+  if (MODE !== "learn" || !G.events) return;
+  const L = LESSONS[LI], done = learnDone();
+  if (done.includes(LI)) return;
+  let ok = false;
+  try { ok = L.ok({ ev: G.events, code: G.code, st: G.status, ans: G.answers }); } catch (e) {}
+  if (!ok) return;
+  done.push(LI); try { localStorage.setItem("py-story-learn-done", JSON.stringify(done)); } catch (e) {}
+  renderLesson(); toast(`미션 성공! ${LI < LESSONS.length - 1 ? "다음 단계로 넘어가 보세요." : "이제 내 게임을 만들어 보세요."}`);
+  log(`✓ ${LI + 1}단계 미션 성공`, "ok");
+}
+$("#bLearn").onclick = () => setMode(MODE === "learn" ? "make" : "learn");
+$("#lPrev").onclick = () => { if (LI > 0) gotoLesson(LI - 1); };
+$("#lNext").onclick = () => { if (LI < LESSONS.length - 1) gotoLesson(LI + 1); else setMode("make"); };
+$("#lReset").onclick = async () => { if (await modal({ title: "처음 코드로", text: "이 단계에서 고친 코드가 지워지고 처음 예시 코드로 돌아가요.", ok: "되돌리기" })) { ta.value = LESSONS[LI].code; onEdit(); showTitle(); } };
+
+/* 예시 고르기 */
+function pickModal(title, text, opts) {
+  return new Promise(res => {
+    $("#pT").textContent = title; $("#pP").textContent = text; const box = $("#pO"); box.innerHTML = "";
+    const done = v => { $("#pick").style.display = "none"; res(v); };
+    opts.forEach(([a, b], i) => { const bt = document.createElement("button"); bt.innerHTML = esc(a) + "<small>" + esc(b) + "</small>"; bt.onclick = () => done(i); box.append(bt); });
+    $("#pC").onclick = () => done(null); $("#pick").style.display = "flex";
+  });
+}
 
 /* ---------------- 시작 ---------------- */
 renderBuiltins(); renderHelp();
 if (PLAY) {
   document.body.classList.add("play", "file");
   ta.value = DATA.code; document.title = DATA.title || document.title;
-  $("#coverTitle").textContent = DATA.title || gameTitle() || "이야기 게임";
-  $("#coverSub").textContent = "화면을 누르면 시작해요";
   $("#bRun").textContent = "▶ 시작";
+  showTitle();
 } else {
-  let saved = null; try { saved = localStorage.getItem("py-story-code"); } catch (e) {}
-  ta.value = saved || ($("#sample-py").textContent.trim() + "\n");
-  updateCover();
+  loadBuffer();
 }
 renderGutter(); loadMyAssets();
 setTimeout(() => getPy().catch(() => {}), 300);
