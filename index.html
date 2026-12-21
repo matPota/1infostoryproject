@@ -1,0 +1,1222 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>파이썬 이야기 게임 만들기</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
+<style>
+:root{
+  --bg:#f4f5f8; --panel:#ffffff; --ink:#1c2030; --sub:#5d6475; --line:#dfe2ea;
+  --navy:#1f2a55; --accent:#3b5bdb; --accent2:#e8edff; --red:#d6334a; --green:#1f8a5b;
+  --font:"Pretendard","Pretendard Variable","Malgun Gothic","Apple SD Gothic Neo",sans-serif;
+  --mono:"D2Coding","Consolas","Menlo","Malgun Gothic",monospace;
+}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%}
+body{font-family:var(--font);background:var(--bg);color:var(--ink);display:flex;flex-direction:column;overflow:hidden}
+button{font-family:inherit;cursor:pointer}
+header{display:flex;align-items:center;gap:8px;padding:8px 14px;background:var(--navy);color:#fff;flex-wrap:wrap}
+header .logo{font-weight:800;font-size:17px;margin-right:10px;letter-spacing:-.3px;white-space:nowrap}
+header .logo small{font-weight:500;opacity:.7;font-size:12px;margin-left:6px}
+header .sp{flex:1}
+.hb{border:0;border-radius:8px;padding:8px 12px;font-size:14px;font-weight:600;background:rgba(255,255,255,.12);color:#fff;white-space:nowrap}
+.hb:hover{background:rgba(255,255,255,.22)}
+.hb.run{background:#4c6ef5;font-size:15px;padding:8px 16px}
+.hb.run:hover{background:#5c7cfa}
+.hb.on{background:#ffd43b;color:#1f2a55}
+.hb:disabled{opacity:.5;cursor:default}
+main{flex:1;display:flex;min-height:0;gap:12px;padding:12px}
+#left{width:42%;min-width:360px;display:flex;flex-direction:column;background:var(--panel);border:1px solid var(--line);border-radius:12px;overflow:hidden}
+.tabs{display:flex;border-bottom:1px solid var(--line);background:#fafbfd}
+.tab{flex:1;border:0;background:none;padding:10px 0;font-size:14px;font-weight:600;color:var(--sub);border-bottom:3px solid transparent}
+.tab.on{color:var(--accent);border-bottom-color:var(--accent);background:#fff}
+.pane{flex:1;min-height:0;display:none;flex-direction:column}
+.pane.on{display:flex}
+/* 편집기 */
+.ed{flex:1;display:flex;min-height:0;position:relative;font-family:var(--mono);font-size:15px;line-height:22px}
+.gutter{width:44px;flex:none;overflow:hidden;background:#f6f7fa;color:#9aa1b2;text-align:right;padding:10px 8px 10px 0;border-right:1px solid var(--line);user-select:none;white-space:pre}
+.gutter .err{color:#fff;background:var(--red);border-radius:3px}
+.edwrap{flex:1;position:relative;min-width:0}
+.hl{position:absolute;left:0;right:0;height:22px;background:rgba(214,51,74,.13);border-left:3px solid var(--red);pointer-events:none;display:none}
+#code{position:absolute;inset:0;width:100%;height:100%;border:0;outline:none;resize:none;padding:10px 12px;font:inherit;line-height:22px;white-space:pre;overflow:auto;background:transparent;color:#1c2030;tab-size:4}
+.edfoot{display:flex;gap:8px;align-items:center;padding:6px 10px;border-top:1px solid var(--line);font-size:12px;color:var(--sub)}
+/* 자료 */
+.scroll{flex:1;overflow:auto;padding:14px}
+.sec{margin-bottom:18px}
+.sec h3{margin:0 0 8px;font-size:15px}
+.sec p.note{margin:0 0 10px;font-size:13px;color:var(--sub);line-height:1.6}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(112px,1fr));gap:8px}
+.card{border:1px solid var(--line);border-radius:10px;overflow:hidden;background:#fff;display:flex;flex-direction:column}
+.card .th{height:70px;background:#2b3150 center/cover no-repeat;display:flex;align-items:center;justify-content:center;color:#fff;font-size:22px}
+.card .th.png{background-size:contain;background-color:#8b97b8}
+.card .nm{font-size:13px;padding:6px 8px;font-weight:600;display:flex;align-items:center;gap:4px}
+.card .nm span{flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.card input.nm{border:0;border-top:1px solid var(--line);width:100%;font-family:inherit;outline:none}
+.card .row{display:flex;border-top:1px solid var(--line)}
+.card .row button{flex:1;border:0;background:#fafbfd;font-size:12px;padding:5px 0;color:var(--sub)}
+.card .row button:hover{background:var(--accent2);color:var(--accent)}
+.btn{border:1px solid var(--line);background:#fff;border-radius:8px;padding:8px 12px;font-size:14px;font-weight:600;color:var(--ink)}
+.btn:hover{border-color:var(--accent);color:var(--accent)}
+.btn.pri{background:var(--accent);border-color:var(--accent);color:#fff}
+.btn.rec{background:var(--red);border-color:var(--red);color:#fff}
+.btns{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:10px}
+/* 명령어 */
+.cmd{border:1px solid var(--line);border-radius:10px;padding:10px 12px;margin-bottom:8px;background:#fff}
+.cmd .ex{font-family:var(--mono);font-size:14px;background:#f3f5fb;border-radius:6px;padding:6px 8px;margin:4px 0;cursor:pointer;white-space:pre-wrap;display:block;border:0;width:100%;text-align:left;color:#1c2030}
+.cmd .ex:hover{background:var(--accent2)}
+.cmd .ds{font-size:13px;color:var(--sub);line-height:1.6}
+.cmdgrp{font-size:13px;font-weight:800;color:var(--accent);margin:16px 0 8px}
+/* 오른쪽 */
+#right{flex:1;display:flex;flex-direction:column;min-width:0;gap:10px}
+#stage{background:#0b0d16;border-radius:12px;overflow:hidden;display:flex;align-items:center;justify-content:center;flex:none}
+#stage:fullscreen{border-radius:0;width:100vw;height:100vh}
+.screen{position:relative;width:100%;aspect-ratio:16/9;overflow:hidden;container-type:inline-size;user-select:none;cursor:pointer;background:#000}
+#stage:fullscreen .screen{width:min(100vw,177.78vh)}
+.bg{position:absolute;inset:0;background:#000 center/cover no-repeat;opacity:0;transition:opacity .7s}
+.bg.on{opacity:1}
+.chars{position:absolute;inset:0;pointer-events:none;z-index:2}
+.chars img{position:absolute;bottom:0;height:86%;max-width:46%;object-fit:contain;transform:translateX(-50%);opacity:0;transition:opacity .45s,filter .3s;filter:drop-shadow(0 0 1.2cqw rgba(0,0,0,.6))}
+.chars img.on{opacity:1}
+.chars img.photo{height:62%;bottom:24%;border-radius:1.2cqw;border:.4cqw solid rgba(255,255,255,.85)}
+.hud{z-index:3;position:absolute;left:1.6cqw;top:1.6cqw;display:flex;gap:.8cqw;flex-wrap:wrap;max-width:70%}
+.hud div{background:rgba(10,14,30,.72);color:#fff;border:1px solid rgba(255,255,255,.25);border-radius:99px;padding:.45cqw 1.3cqw;font-size:clamp(11px,1.5cqw,28px);font-weight:700}
+.hud b{color:#ffd43b;margin-left:.5cqw}
+.dlg{z-index:4;position:absolute;left:3cqw;right:3cqw;bottom:2.4cqw;min-height:13.5cqw;background:linear-gradient(rgba(12,16,34,.86),rgba(12,16,34,.93));border:1px solid rgba(255,255,255,.22);border-radius:1.4cqw;padding:2cqw 2.6cqw;color:#fff;display:none;box-shadow:0 1cqw 3cqw rgba(0,0,0,.4)}
+.dlg.on{display:block}
+.dlg .who{position:absolute;top:-1.9cqw;left:2.2cqw;background:#4c6ef5;color:#fff;font-weight:800;padding:.5cqw 1.6cqw;border-radius:.8cqw;font-size:clamp(12px,1.7cqw,30px)}
+.dlg .who:empty{display:none}
+.dlg .txt{font-size:clamp(14px,2.05cqw,38px);line-height:1.65;white-space:pre-wrap;word-break:keep-all}
+.dlg .txt.nar{color:#dfe4f5;font-style:normal}
+.dlg .more{position:absolute;right:2cqw;bottom:1.4cqw;font-size:clamp(10px,1.4cqw,24px);opacity:0;animation:blink 1s infinite}
+.dlg.done .more{opacity:1}
+@keyframes blink{50%{opacity:.25}}
+.ov{z-index:6;position:absolute;inset:0;display:none;align-items:center;justify-content:center;flex-direction:column;gap:1.2cqw;background:rgba(5,8,20,.55);cursor:default}
+.ov.on{display:flex}
+.ov .q{color:#fff;font-size:clamp(14px,2.3cqw,42px);font-weight:800;text-shadow:0 2px 8px rgba(0,0,0,.6);margin-bottom:.6cqw;text-align:center;padding:0 4cqw;word-break:keep-all}
+.ov .opt{min-width:44cqw;max-width:80cqw;border:1px solid rgba(255,255,255,.35);background:rgba(20,26,56,.88);color:#fff;border-radius:1.2cqw;padding:1.3cqw 2.4cqw;font-size:clamp(13px,1.95cqw,36px);font-weight:600;transition:transform .12s,background .12s;word-break:keep-all}
+.ov .opt:hover{background:#4c6ef5;transform:scale(1.03)}
+.ov input{width:40cqw;font-size:clamp(14px,2.1cqw,38px);padding:1cqw 1.6cqw;border-radius:1cqw;border:2px solid #4c6ef5;outline:none;font-family:inherit;text-align:center}
+#choice{padding-bottom:13cqw}
+.flash{z-index:5;position:absolute;inset:0;pointer-events:none;opacity:0}
+.flash.go{animation:flash .55s ease-out}
+@keyframes flash{0%{opacity:.95}100%{opacity:0}}
+.screen.shake{animation:shake .5s}
+@keyframes shake{10%,90%{transform:translateX(-.4cqw)}20%,80%{transform:translateX(.8cqw)}30%,50%,70%{transform:translateX(-1.2cqw)}40%,60%{transform:translateX(1.2cqw)}}
+.ending{background:radial-gradient(ellipse at center,rgba(10,14,40,.82),rgba(0,0,0,.94))}
+.ending .lab{color:#ffd43b;letter-spacing:.6cqw;font-weight:800;font-size:clamp(11px,1.6cqw,28px)}
+.ending .tt{color:#fff;font-size:clamp(22px,4.6cqw,84px);font-weight:900;letter-spacing:-.1cqw;text-align:center;word-break:keep-all;padding:0 4cqw}
+.ending .col{color:#c9d1ee;font-size:clamp(11px,1.5cqw,26px);margin-top:1cqw}
+.ending .chips{display:flex;gap:.8cqw;flex-wrap:wrap;justify-content:center;max-width:80cqw}
+.ending .chips span{border:1px solid rgba(255,255,255,.3);border-radius:99px;padding:.4cqw 1.2cqw;color:#fff;font-size:clamp(10px,1.35cqw,24px)}
+.ending .chips span.no{color:rgba(255,255,255,.35);border-style:dashed}
+.ending .chips span.now{background:#ffd43b;color:#1f2a55;border-color:#ffd43b;font-weight:800}
+.ending button{margin-top:1.4cqw;border:0;border-radius:99px;padding:1cqw 3cqw;background:#4c6ef5;color:#fff;font-size:clamp(12px,1.7cqw,30px);font-weight:700}
+.cover{background:linear-gradient(160deg,#141a36,#2a1f4a);cursor:pointer}
+.cover .big{color:#fff;font-size:clamp(18px,3.6cqw,66px);font-weight:900;text-align:center;padding:0 4cqw;word-break:keep-all}
+.cover .small{color:#c9d1ee;font-size:clamp(11px,1.6cqw,28px)}
+.cover .play{width:8cqw;height:8cqw;border-radius:50%;background:#4c6ef5;display:flex;align-items:center;justify-content:center;color:#fff;font-size:3.4cqw;margin-top:1cqw;box-shadow:0 0 0 1.2cqw rgba(76,110,245,.25)}
+.errbar{z-index:7;position:absolute;left:0;right:0;top:0;background:rgba(214,51,74,.95);color:#fff;font-size:clamp(12px,1.6cqw,28px);padding:.9cqw 2cqw;display:none;font-weight:600}
+.errbar.on{display:block}
+#console{flex:1;min-height:90px;background:#fff;border:1px solid var(--line);border-radius:12px;overflow:auto;padding:10px 14px;font-size:13.5px;line-height:1.6}
+#console .t{color:var(--sub);font-weight:700;font-size:12px;margin-bottom:4px}
+#console .out{font-family:var(--mono);white-space:pre-wrap;color:#1c2030}
+#console .ok{color:var(--green);font-weight:600}
+#console .er{background:#fff0f2;border:1px solid #f5c2ca;border-radius:8px;padding:8px 10px;margin:4px 0;cursor:pointer}
+#console .er b{color:var(--red)}
+#console .er .d{font-family:var(--mono);font-size:12px;color:#8a5560;margin-top:2px}
+#console .hint{color:var(--sub)}
+/* 창 */
+#modal{position:fixed;inset:0;background:rgba(10,14,30,.45);display:none;align-items:center;justify-content:center;z-index:50}
+#modal.on{display:flex}
+#modal .box{background:#fff;border-radius:14px;padding:22px 24px;width:min(440px,92vw);box-shadow:0 20px 60px rgba(0,0,0,.3)}
+#modal h4{margin:0 0 8px;font-size:17px}
+#modal p{margin:0 0 14px;color:var(--sub);font-size:14px;line-height:1.6;white-space:pre-line}
+#modal input{width:100%;padding:10px 12px;border:1px solid var(--line);border-radius:8px;font-size:15px;font-family:inherit;margin-bottom:14px;outline:none}
+#modal input:focus{border-color:var(--accent)}
+#modal .act{display:flex;gap:8px;justify-content:flex-end}
+.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:#1f2a55;color:#fff;padding:10px 18px;border-radius:99px;font-size:14px;opacity:0;transition:opacity .25s;pointer-events:none;z-index:60}
+.toast.on{opacity:1}
+/* 플레이 전용 */
+body.play #left,body.play #console{display:none}
+body.play main{justify-content:center;align-items:center}
+body.play #right{max-width:min(100%,calc((100vh - 110px) * 16 / 9))}
+body.play .edonly{display:none}
+body:not(.play) .playonly{display:none}
+body.file .webonly{display:none}
+@media (max-width:1100px){#left{width:46%;min-width:300px}}
+</style>
+</head>
+<body>
+<script id="game-data" type="application/json">null</script>
+
+<header>
+  <div class="logo">이야기 게임 만들기<small>Python</small></div>
+  <button class="hb run" id="bRun" title="처음부터 실행 (Ctrl+Enter)">▶ 실행</button>
+  <button class="hb" id="bFast" title="대사를 자동으로 빨리 넘겨요">⏩ 빨리 넘기기</button>
+  <button class="hb" id="bVoice" title="대사 읽어 주기 켜기/끄기">🔊 목소리 켬</button>
+  <button class="hb" id="bFull" title="게임 화면 크게 보기">⛶ 크게 보기</button>
+  <div class="sp"></div>
+  <button class="hb edonly" id="bSave">💾 게임 파일로 저장</button>
+  <button class="hb edonly webonly" id="bLoad">📂 불러오기</button>
+  <button class="hb edonly webonly" id="bNew">새로 만들기</button>
+  <button class="hb edonly webonly" id="bSample">예시 게임</button>
+  <button class="hb playonly" id="bCode">코드 보기</button>
+  <input type="file" id="fLoad" accept=".html,.htm" hidden>
+</header>
+
+<main>
+  <section id="left">
+    <div class="tabs">
+      <button class="tab on" data-t="code">코드</button>
+      <button class="tab" data-t="assets">내 자료</button>
+      <button class="tab" data-t="help">명령어</button>
+    </div>
+    <div class="pane on" id="p-code">
+      <div class="ed">
+        <div class="gutter" id="gutter"></div>
+        <div class="edwrap"><div class="hl" id="hl"></div><textarea id="code" spellcheck="false" autocomplete="off" autocapitalize="off"></textarea></div>
+      </div>
+      <div class="edfoot"><span id="saveState">자동 저장됨</span><span class="sp" style="flex:1"></span><span>Tab : 들여쓰기 · Ctrl+Enter : 실행</span></div>
+    </div>
+    <div class="pane" id="p-assets">
+      <div class="scroll">
+        <div class="sec">
+          <h3>내 자료</h3>
+          <p class="note">직접 찍은 사진, 그린 그림, 녹음한 목소리를 올려 쓰세요. 카드 아래 이름 칸의 이름을 코드에 그대로 쓰면 돼요. 예 : 배경("우리반")<br>다른 사람이 만든 그림이나 음악을 쓸 때는 출처를 코드 맨 위에 주석(#)으로 남겨 두세요.</p>
+          <div class="btns">
+            <button class="btn pri" id="bUp">그림·소리 올리기</button>
+            <button class="btn" id="bRec">🎙 녹음하기</button>
+            <input type="file" id="fUp" accept="image/*,audio/*" multiple hidden>
+          </div>
+          <div class="grid" id="myAssets"></div>
+        </div>
+        <div class="sec">
+          <h3>기본 그림</h3>
+          <p class="note">이름을 누르면 복사돼요. 코드에 붙여 넣어 쓰세요.</p>
+          <div class="grid" id="baseImgs"></div>
+        </div>
+        <div class="sec">
+          <h3>기본 소리</h3>
+          <div class="grid" id="baseSnds"></div>
+        </div>
+      </div>
+    </div>
+    <div class="pane" id="p-help"><div class="scroll" id="helpList"></div></div>
+  </section>
+
+  <section id="right">
+    <div id="stage">
+      <div class="screen" id="screen">
+        <div class="bg" id="bgA"></div><div class="bg" id="bgB"></div>
+        <div class="chars" id="chars"></div>
+        <div class="hud" id="hud"></div>
+        <div class="dlg" id="dlg"><div class="who" id="who"></div><div class="txt" id="txt"></div><div class="more">▼</div></div>
+        <div class="flash" id="flash"></div>
+        <div class="ov" id="choice"></div>
+        <div class="ov" id="inbox"></div>
+        <div class="ov ending" id="ending"></div>
+        <div class="ov cover on" id="cover"><div class="big" id="coverTitle">파이썬으로 만드는 이야기 게임</div><div class="small" id="coverSub">▶ 실행을 누르면 게임이 시작돼요</div><div class="play">▶</div></div>
+        <div class="errbar" id="errbar"></div>
+      </div>
+    </div>
+    <div id="console"><div class="t">실행 기록</div><div class="hint">print( )로 출력한 내용과 오류 안내가 여기에 나와요.</div></div>
+  </section>
+</main>
+
+<div id="modal"><div class="box"><h4 id="mT"></h4><p id="mP"></p><input id="mI"><div class="act" id="mA"></div></div></div>
+<div class="toast" id="toast"></div>
+
+<script type="text/plain" id="engine-py">import sys, json, random, difflib, traceback
+
+FILE = "<내 코드>"
+
+
+class 게임오류(Exception):
+    pass
+
+
+class _입력필요(Exception):
+    pass
+
+
+class _게임끝(Exception):
+    pass
+
+
+_st = {}
+색이름 = {"검정": "#000000", "흰색": "#ffffff", "빨강": "#7a0f14", "파랑": "#12306e", "남색": "#101a3a",
+        "노랑": "#c9a227", "초록": "#14532d", "회색": "#3a3d45", "보라": "#3b1f5e", "주황": "#b4561a"}
+위치들 = ["왼쪽", "가운데", "오른쪽"]
+
+
+def _add(*e):
+    ev = _st["ev"]
+    if len(ev) >= 3000:
+        raise 게임오류("장면이 3000개를 넘었어요. 끝나지 않는 반복문이 있는지 확인하세요.")
+    ev.append(list(e))
+
+
+def _글(x):
+    if isinstance(x, (list, tuple)):
+        return ", ".join(str(v) for v in x)
+    return str(x)
+
+
+def _자료(이름, 종류, 함수):
+    if not isinstance(이름, str):
+        raise 게임오류(f"{함수}( ) 안에는 자료 이름을 따옴표로 감싸서 쓰세요. 예 : {함수}(\"교실\")")
+    n = 이름.strip()
+    if n.startswith("http://") or n.startswith("https://"):
+        return n
+    a = _st["assets"]
+    if n in a and a[n] == 종류:
+        return n
+    for k, v in a.items():  # 확장자를 붙여 쓴 경우
+        if v == 종류 and (n == k + ".png" or n == k + ".jpg" or n == k + ".jpeg" or n == k + ".mp3"
+                         or n == k + ".wav" or n == k + ".m4a" or n == k + ".webm" or n == k + ".gif"):
+            return k
+    후보 = [k for k, v in a.items() if v == 종류]
+    비슷 = difflib.get_close_matches(n, 후보, n=1, cutoff=0.4)
+    말 = "그림을" if 종류 == "image" else "소리를"
+    msg = f"'{n}' {말} 찾을 수 없어요. 내 자료에 올렸는지, 이름이 정확한지 확인하세요."
+    if 비슷:
+        msg += f" 혹시 '{비슷[0]}'인가요?"
+    raise 게임오류(msg)
+
+
+# ---------------- 학생이 쓰는 명령어 ----------------
+def 배경(그림):
+    if isinstance(그림, str) and 그림.strip() in 색이름:
+        _add("bg", "color:" + 색이름[그림.strip()])
+    else:
+        _add("bg", _자료(그림, "image", "배경"))
+
+
+def 인물(그림, 위치="가운데"):
+    if 위치 not in 위치들:
+        raise 게임오류(f"인물의 위치는 \"왼쪽\", \"가운데\", \"오른쪽\" 중 하나로 쓰세요. (지금 : {위치})")
+    _add("char", _자료(그림, "image", "인물"), 위치)
+
+
+def 인물숨기기(위치=None):
+    if 위치 is not None and 위치 not in 위치들:
+        raise 게임오류("숨길 위치는 \"왼쪽\", \"가운데\", \"오른쪽\" 중 하나로 쓰거나, 비워 두면 모두 숨겨요.")
+    _add("hide", 위치 or "")
+
+
+def 말하기(이름, 대사):
+    _add("say", _글(이름), _글(대사))
+
+
+def 설명(대사):
+    _add("say", "", _글(대사))
+
+
+def 선택(질문, 보기):
+    if isinstance(보기, str) or not hasattr(보기, "__iter__"):
+        raise 게임오류("선택( )의 보기는 리스트로 쓰세요. 예 : 선택(\"어떻게 할까?\", [\"간다\", \"안 간다\"])")
+    보기 = [_글(x) for x in 보기]
+    if len(보기) == 0:
+        raise 게임오류("선택할 보기가 하나도 없어요. 리스트가 비어 있는지 확인하세요.")
+    _add("choice", _글(질문), 보기)
+    i = _st["ai"]
+    if i < len(_st["ans"]):
+        _st["ai"] = i + 1
+        k = _st["ans"][i]
+        if not isinstance(k, int) or k >= len(보기):
+            raise _입력필요()
+        return 보기[k]
+    raise _입력필요()
+
+
+def 입력(질문=""):
+    _add("input", _글(질문))
+    i = _st["ai"]
+    if i < len(_st["ans"]):
+        _st["ai"] = i + 1
+        v = _st["ans"][i]
+        if not isinstance(v, str):
+            raise _입력필요()
+        return v
+    raise _입력필요()
+
+
+def 음악(소리):
+    _add("music", _자료(소리, "audio", "음악"))
+
+
+def 음악끄기():
+    _add("music", "")
+
+
+def 효과음(소리):
+    _add("sfx", _자료(소리, "audio", "효과음"))
+
+
+def 목소리(이름, 높이=1.0, 빠르기=1.0):
+    try:
+        높이 = float(높이); 빠르기 = float(빠르기)
+    except (TypeError, ValueError):
+        raise 게임오류("목소리의 높이와 빠르기는 숫자로 쓰세요. 예 : 목소리(\"민준\", 높이=1.2, 빠르기=1.0)")
+    _add("voice", _글(이름), max(0.1, min(2.0, 높이)), max(0.3, min(2.5, 빠르기)))
+
+
+def 기다리기(초=1):
+    try:
+        초 = float(초)
+    except (TypeError, ValueError):
+        raise 게임오류("기다리기( ) 안에는 초를 숫자로 쓰세요. 예 : 기다리기(2)")
+    _add("wait", max(0.0, min(10.0, 초)))
+
+
+def 흔들기():
+    _add("shake")
+
+
+def 번쩍(색="흰색"):
+    _add("flash", 색이름.get(색, "#ffffff"))
+
+
+def 표시(이름, 값):
+    _add("hud", _글(이름), _글(값))
+
+
+def 표시지우기(이름=None):
+    _add("hud", "" if 이름 is None else _글(이름), None)
+
+
+def 엔딩(제목="끝"):
+    _add("end", _글(제목))
+    raise _게임끝()
+
+
+def _print(*a, sep=" ", end="\n", **k):
+    _st["out"].append(sep.join(str(x) for x in a))
+
+
+# ---------------- 오류를 알아보기 쉽게 ----------------
+def _문법풀이(e):
+    m = str(getattr(e, "msg", e))
+    if "invalid character" in m:
+        return "키보드로 칠 수 없는 글자(둥근 따옴표 “ ” ‘ ’, 전각 기호 등)가 섞여 있어요. 따옴표는 키보드의 \" 또는 ' 로 다시 쓰세요."
+    if "non-printable" in m:
+        return "눈에 보이지 않는 특수 공백이 섞여 있어요. 그 줄의 띄어쓰기를 지우고 다시 쓰세요."
+    if "expected ':'" in m:
+        return "줄 끝에 콜론(:)이 빠졌어요. if, elif, else, for, while 줄은 :로 끝나야 해요."
+    if "unterminated string" in m or "EOL" in m:
+        return "따옴표가 닫히지 않았어요. 여는 따옴표와 닫는 따옴표가 짝이 맞는지 확인하세요."
+    if "was never closed" in m:
+        return "괄호가 닫히지 않았어요. ( ) [ ] 의 짝을 확인하세요."
+    if "unmatched" in m or "does not match" in m and "paren" in m:
+        return "괄호 짝이 맞지 않아요. 여는 괄호와 닫는 괄호를 확인하세요."
+    if "expected an indented block" in m:
+        return "들여쓰기가 필요해요. if, elif, else, for, while 다음 줄은 4칸 들여 쓰세요."
+    if "unindent does not match" in m:
+        return "들여쓰기 칸 수가 위아래 줄과 맞지 않아요. 같은 묶음은 같은 칸만큼 들여 쓰세요."
+    if "unexpected indent" in m:
+        return "들여쓰기가 필요 없는 줄이 들여 쓰여 있어요. 줄 앞 공백을 지워 보세요."
+    if "Perhaps you forgot a comma" in m:
+        return "쉼표(,)가 빠진 것 같아요. 괄호 안의 값 사이에 쉼표를 넣으세요."
+    if "'=' " in m or "Maybe you meant '==' " in m or "cannot assign" in m:
+        return "비교할 때는 = 대신 == 를 써요. (= 는 변수에 값을 넣을 때)"
+    if "elif" in m or "else" in m:
+        return "elif, else는 바로 앞의 if와 같은 칸에 맞춰 써야 해요."
+    return "파이썬 문법에 맞지 않는 곳이 있어요. 괄호, 따옴표, 콜론(:), 들여쓰기를 확인하세요."
+
+
+def _오류풀이(e, ns):
+    if isinstance(e, 게임오류):
+        return str(e)
+    if isinstance(e, NameError):
+        n = getattr(e, "name", None) or str(e).split("'")[1] if "'" in str(e) else "?"
+        후보 = [k for k in ns.keys() if not k.startswith("_")]
+        비슷 = difflib.get_close_matches(n, 후보, n=1, cutoff=0.5)
+        s = f"'{n}'(이)라는 이름을 찾을 수 없어요. 변수를 먼저 만들었는지, 철자와 띄어쓰기가 맞는지 확인하세요."
+        if 비슷:
+            s += f" 혹시 '{비슷[0]}'인가요?"
+        return s
+    if isinstance(e, TypeError):
+        m = str(e)
+        if "can only concatenate str" in m or "unsupported operand" in m and "str" in m:
+            return "문자와 숫자는 바로 더할 수 없어요. str( )로 바꾸거나 f\"...{변수}...\"처럼 f-문자열을 쓰세요."
+        if "not supported between instances of 'str' and 'int'" in m or "'<' not supported" in m or "'>' not supported" in m:
+            return "문자와 숫자는 크기를 비교할 수 없어요. 입력받은 값을 int( )로 숫자로 바꿨는지 확인하세요."
+        if "positional argument" in m or "argument" in m:
+            return "명령어 괄호 안에 넣은 값의 개수가 맞지 않아요. 명령어 탭에서 쓰는 법을 확인하세요."
+        if "not callable" in m:
+            return "괄호를 붙여 실행할 수 없는 것에 괄호를 붙였어요. 변수 이름과 명령어 이름이 겹치지 않는지 확인하세요."
+        return "값의 종류(문자, 숫자, 리스트)가 맞지 않아요."
+    if isinstance(e, ValueError):
+        m = str(e)
+        if "invalid literal for int" in m:
+            return "숫자로 바꿀 수 없는 글자를 int( )로 바꾸려 했어요."
+        if "list.remove" in m or "not in list" in m:
+            return "리스트에 없는 값을 지우거나 찾으려 했어요."
+        return "값이 알맞지 않아요."
+    if isinstance(e, IndexError):
+        return "리스트의 범위를 벗어난 번호를 썼어요. 번호는 0부터 시작해요."
+    if isinstance(e, ZeroDivisionError):
+        return "0으로 나눌 수 없어요."
+    if isinstance(e, AttributeError):
+        return "그 값에는 쓸 수 없는 기능이에요. 변수의 종류를 확인하세요."
+    if isinstance(e, KeyError):
+        return "딕셔너리에 없는 키를 썼어요."
+    if isinstance(e, RecursionError):
+        return "함수가 자기 자신을 끝없이 부르고 있어요."
+    if isinstance(e, ImportError):
+        return "이 페이지에서는 그 모듈을 쓸 수 없어요. random, math 정도만 쓸 수 있어요."
+    return "실행 중에 오류가 났어요."
+
+
+def _줄번호(tb):
+    line = None
+    for fr, ln in traceback.walk_tb(tb):
+        if fr.f_code.co_filename == FILE:
+            line = ln
+    return line
+
+
+# ---------------- 실행 ----------------
+def _run(code, answers_json, seed, assets_json):
+    _st.clear()
+    _st.update(ev=[], ans=json.loads(answers_json), ai=0, assets=json.loads(assets_json), out=[])
+    result = {"status": "end", "error": None}
+    ns = {"__name__": "__main__", "print": _print, "input": 입력}
+    for k, v in list(globals().items()):
+        if k in ("배경", "인물", "인물숨기기", "말하기", "설명", "선택", "입력", "음악", "음악끄기", "효과음",
+                 "목소리", "기다리기", "흔들기", "번쩍", "표시", "표시지우기", "엔딩", "게임오류"):
+            ns[k] = v
+    try:
+        obj = compile(code, FILE, "exec")
+    except SyntaxError as e:
+        result["status"] = "error"
+        result["error"] = {"line": e.lineno, "msg": _문법풀이(e), "detail": f"{type(e).__name__}: {e.msg}"}
+        return json.dumps({"events": [], "out": [], **result}, ensure_ascii=False)
+    random.seed(seed)
+    count = [0]
+
+    def tracer(frame, event, arg):
+        if frame.f_code.co_filename != FILE:
+            return None
+
+        def local(fr, ev, a):
+            if ev == "line":
+                count[0] += 1
+                if count[0] > 300000:
+                    raise 게임오류("코드가 너무 오래 돌아가요. 끝나지 않는 반복문(while)이 있는지 확인하세요.")
+            return local
+        return local(frame, event, arg)
+
+    sys.settrace(tracer)
+    try:
+        exec(obj, ns)
+    except _입력필요:
+        result["status"] = "need"
+    except _게임끝:
+        result["status"] = "end"
+    except BaseException as e:
+        result["status"] = "error"
+        result["error"] = {"line": _줄번호(e.__traceback__), "msg": _오류풀이(e, ns),
+                           "detail": f"{type(e).__name__}: {e}"}
+    finally:
+        sys.settrace(None)
+    return json.dumps({"events": _st["ev"], "out": _st["out"], **result}, ensure_ascii=False)
+</script>
+<script type="text/plain" id="sample-py"># 예시 게임 : 야자가 끝난 뒤
+# 밤의 학교에 홀로 남은 주인공이 학교를 빠져나가는 이야기예요.
+# 쓰인 문법 : 입력, 변수, if, 리스트, for, while, random
+
+import random
+
+# ---------- 1. 준비 ----------
+이름 = 입력("주인공의 이름을 써 주세요.")
+용기 = 50
+가방 = []
+친구 = False
+
+목소리("민준", 높이=1.3, 빠르기=1.1)
+목소리("경비 아저씨", 높이=0.6, 빠르기=0.9)
+
+# ---------- 2. 교실 ----------
+배경("교실")
+음악("잔잔")
+효과음("종소리")
+설명("밤 10시. 야간 자율학습이 끝나는 종이 울렸다.")
+설명(f"잠깐 엎드려 있던 {이름}이(가) 고개를 들었을 때, 교실에는 아무도 없었다.")
+인물("학생1", "오른쪽")
+말하기("민준", f"어, {이름}! 아직 있었어? 나 휴대폰 두고 가서 다시 왔어.")
+말하기("민준", "근데 복도 불이 벌써 다 꺼졌더라. 좀 무서운데...")
+
+답 = 선택("어떻게 할까?", ["민준이와 같이 나간다", "혼자 먼저 나간다"])
+if 답 == "민준이와 같이 나간다":
+    친구 = True
+    용기 = 용기 + 20
+    가방.append("손전등")
+    말하기("민준", "좋아, 같이 가자. 휴대폰 손전등은 내가 켤게.")
+else:
+    용기 = 용기 - 10
+    인물숨기기()
+    설명("민준이를 남겨 두고 혼자 교실 문을 나섰다.")
+표시("용기", 용기)
+
+# ---------- 3. 복도 ----------
+배경("복도")
+음악("긴장")
+효과음("발소리")
+설명("복도 끝 어둠 속에서 누군가 걸어오는 소리가 들린다.")
+인물("그림자", "가운데")
+효과음("심장소리")
+흔들기()
+답 = 선택("심장이 쿵쾅거린다!", ["교실 문 뒤에 숨는다", "\"누구세요?\" 하고 외친다"])
+if 답 == "교실 문 뒤에 숨는다":
+    용기 = 용기 - 10
+    인물숨기기("가운데")
+    설명("숨을 죽이고 기다리자 발소리가 천천히 멀어졌다.")
+else:
+    용기 = 용기 + 10
+    설명("크게 외치자 그림자가 멈칫하더니 계단 쪽으로 사라졌다.")
+    인물숨기기("가운데")
+표시("용기", 용기)
+설명("1층 중앙 현관은 잠겨 있었다. 열쇠를 찾아야 한다.")
+
+# ---------- 4. 열쇠 찾기 : 찾을 때까지 반복 ----------
+찾을곳 = ["과학실", "방송실", "교무실"]
+열쇠위치 = random.choice(찾을곳)
+열쇠 = False
+
+while 열쇠 == False:
+    갈곳 = 선택("어디를 찾아볼까?", 찾을곳)
+    찾을곳.remove(갈곳)
+
+    if 갈곳 == "과학실":
+        배경("과학실")
+        효과음("문소리")
+        설명("병 속 약품들이 달빛에 반짝인다.")
+        if random.randint(1, 2) == 1:
+            효과음("쾅")
+            번쩍()
+            설명("선반 위의 비커가 떨어져 깨졌다!")
+            용기 = 용기 - 10
+        else:
+            설명("실험대 서랍에서 건전지 두 개를 찾았다.")
+            가방.append("건전지")
+    elif 갈곳 == "방송실":
+        배경("방송실")
+        설명("아무도 없는데 ON AIR 불이 켜져 있다...")
+        효과음("심장소리")
+    else:
+        배경("검정")
+        if "손전등" in 가방:
+            설명("손전등으로 불 꺼진 교무실을 비추며 책상을 살폈다.")
+        else:
+            설명("불 꺼진 교무실은 한 치 앞도 보이지 않는다. 손으로 더듬어 책상을 살폈다.")
+            용기 = 용기 - 5
+
+    if 갈곳 == 열쇠위치:
+        효과음("성공")
+        설명("찾았다! '중앙 현관'이라고 적힌 열쇠다.")
+        가방.append("현관 열쇠")
+        열쇠 = True
+    else:
+        설명("여기에는 열쇠가 없다.")
+        용기 = 용기 - 5
+    표시("용기", 용기)
+
+# ---------- 5. 계단 : 가방 확인 ----------
+배경("계단")
+설명("계단을 내려가기 전에 가방을 확인했다.")
+for 물건 in 가방:
+    설명(f"가방 속 : {물건}")
+
+# ---------- 6. 교문 : 용기에 따라 엔딩이 달라져요 ----------
+배경("교문")
+효과음("문소리")
+설명("현관문을 열고 나오자 차가운 밤바람이 불어왔다.")
+인물("경비원", "왼쪽")
+말하기("경비 아저씨", "거기 누구니? 이 시간까지 학교에 있었어?")
+
+if 용기 < 30:
+    음악끄기()
+    효과음("실패")
+    설명(f"{이름}은(는) 너무 놀라 다시 학교 안으로 뛰어 들어가고 말았다...")
+    기다리기(1)
+    엔딩("아침까지 숨바꼭질")
+elif 용기 >= 70:
+    음악("잔잔")
+    말하기(이름, f"야자 끝나고 잠들었다가 이제 나왔어요. 열쇠는 {열쇠위치}에 있었어요!")
+    말하기("경비 아저씨", "허허, 혼자서 열쇠까지 찾아냈어? 대단한 학생이네.")
+    효과음("성공")
+    엔딩("용감한 탈출")
+elif 친구 == True:
+    음악("잔잔")
+    말하기("민준", "아저씨! 저희 둘이 같이 있었어요.")
+    말하기("경비 아저씨", "둘이 함께라 다행이구나. 조심히 들어가거라.")
+    엔딩("둘이라서 다행이야")
+else:
+    음악("잔잔")
+    말하기("경비 아저씨", "늦었으니 얼른 집에 가거라. 다음엔 꼭 시간 맞춰 나오고.")
+    엔딩("무사히 집으로")
+</script>
+<script type="text/plain" id="starter-py"># 게임 제목 :
+# 누구에게, 어떤 경험을 주는 이야기인가요? :
+
+배경("교실")
+설명("여기에 첫 장면을 써 보세요.")
+
+답 = 선택("어떻게 할까?", ["첫 번째 길", "두 번째 길"])
+if 답 == "첫 번째 길":
+    설명("첫 번째 길을 골랐어요.")
+    엔딩("첫 번째 엔딩")
+else:
+    설명("두 번째 길을 골랐어요.")
+    엔딩("두 번째 엔딩")
+</script>
+
+<script>
+"use strict";
+const PAGE_SRC = "<!DOCTYPE html>\n" + document.documentElement.outerHTML;
+const $ = s => document.querySelector(s);
+const DATA = JSON.parse($("#game-data").textContent || "null");
+const PLAY = !!DATA;
+const BASE = (DATA && DATA.base && location.protocol === "file:") ? DATA.base : new URL(".", location.href).href;
+const PYODIDE_CDN = "https://cdn.jsdelivr.net/npm/pyodide@314.0.8/";
+const BUILTIN = {
+  "교실": "jpg", "복도": "jpg", "과학실": "jpg", "방송실": "jpg", "계단": "jpg", "교문": "jpg",
+  "학생1": "png", "학생2": "png", "경비원": "png", "그림자": "png",
+  "잔잔": "mp3", "긴장": "mp3", "종소리": "mp3", "발소리": "mp3", "문소리": "mp3",
+  "심장소리": "mp3", "쾅": "mp3", "성공": "mp3", "실패": "mp3"
+};
+const BUILTIN_DESC = {"잔잔":"음악","긴장":"음악","종소리":"효과음","발소리":"효과음","문소리":"효과음","심장소리":"효과음","쾅":"효과음","성공":"효과음","실패":"효과음"};
+const typeOfExt = e => e === "mp3" ? "audio" : "image";
+const builtinURL = n => BASE + "basic/" + encodeURIComponent(n) + "." + BUILTIN[n];
+const sleep = ms => new Promise(r => setTimeout(r, ms));
+
+/* ---------------- 작은 도구 ---------------- */
+function toast(msg) { const t = $("#toast"); t.textContent = msg; t.classList.add("on"); clearTimeout(toast.h); toast.h = setTimeout(() => t.classList.remove("on"), 1800); }
+function modal({ title, text = "", input = null, ok = "확인", cancel = "취소" }) {
+  return new Promise(res => {
+    $("#mT").textContent = title; $("#mP").textContent = text;
+    const inp = $("#mI"); inp.style.display = input === null ? "none" : "block"; inp.value = input || "";
+    const act = $("#mA"); act.innerHTML = "";
+    const done = v => { $("#modal").classList.remove("on"); res(v); };
+    if (cancel) { const c = document.createElement("button"); c.className = "btn"; c.textContent = cancel; c.onclick = () => done(null); act.append(c); }
+    const o = document.createElement("button"); o.className = "btn pri"; o.textContent = ok;
+    o.onclick = () => done(input === null ? true : inp.value.trim()); act.append(o);
+    inp.onkeydown = e => { if (e.key === "Enter" && !e.isComposing) o.click(); };
+    $("#modal").classList.add("on"); setTimeout(() => (input === null ? o : inp).focus(), 30);
+  });
+}
+
+/* ---------------- 저장소 (내 자료) ---------------- */
+const DB = {
+  db: null,
+  open() {
+    if (this.db) return Promise.resolve(this.db);
+    return new Promise((res, rej) => {
+      const r = indexedDB.open("py-story-game", 1);
+      r.onupgradeneeded = () => r.result.createObjectStore("assets", { keyPath: "name" });
+      r.onsuccess = () => { this.db = r.result; res(this.db); };
+      r.onerror = () => rej(r.error);
+    });
+  },
+  async tx(mode, fn) {
+    const db = await this.open();
+    return new Promise((res, rej) => { const t = db.transaction("assets", mode); const st = t.objectStore("assets"); const out = fn(st); t.oncomplete = () => res(out && out.result); t.onerror = () => rej(t.error); });
+  },
+  all() { return this.tx("readonly", st => st.getAll()); },
+  put(a) { return this.tx("readwrite", st => st.put(a)); },
+  del(n) { return this.tx("readwrite", st => st.delete(n)); },
+  clear() { return this.tx("readwrite", st => st.clear()); }
+};
+let MY = {};   // 이름 → {name, type, blob, url}
+async function loadMyAssets() {
+  Object.values(MY).forEach(a => a.url && a.url.startsWith("blob:") && URL.revokeObjectURL(a.url));
+  MY = {};
+  if (PLAY && !editing) {
+    for (const a of (DATA.assets || [])) MY[a.name] = { name: a.name, type: a.type, url: a.data, data: a.data };
+  } else if (!PLAY) {
+    try { for (const a of await DB.all()) MY[a.name] = { ...a, url: URL.createObjectURL(a.blob) }; } catch (e) { console.warn(e); }
+  }
+  renderMyAssets();
+}
+let editing = false;
+function assetURL(name) { if (MY[name]) return MY[name].url; if (BUILTIN[name]) return builtinURL(name); return name; }
+function assetMap() { const m = {}; for (const n in BUILTIN) m[n] = typeOfExt(BUILTIN[n]); for (const n in MY) m[n] = MY[n].type; return m; }
+function uniqueName(base) { let n = base.replace(/["'\\]/g, "").trim() || "자료"; if (!MY[n]) return n; let i = 2; while (MY[n + i]) i++; return n + i; }
+async function addAsset(name, type, blob) {
+  name = uniqueName(name);
+  if (PLAY) { const url = await blobToData(blob); MY[name] = { name, type, url, data: url }; }
+  else { await DB.put({ name, type, blob }); MY[name] = { name, type, blob, url: URL.createObjectURL(blob) }; }
+  renderMyAssets(); return name;
+}
+function blobToData(b) { return new Promise(r => { const f = new FileReader(); f.onload = () => r(f.result); f.readAsDataURL(b); }); }
+async function dataToBlob(d) { return (await fetch(d)).blob(); }
+async function shrinkImage(file) {
+  const img = await createImageBitmap(file);
+  const max = 1600, sc = Math.min(1, max / Math.max(img.width, img.height));
+  const c = document.createElement("canvas"); c.width = Math.round(img.width * sc); c.height = Math.round(img.height * sc);
+  c.getContext("2d").drawImage(img, 0, 0, c.width, c.height);
+  const png = /png|gif|webp/.test(file.type);
+  return new Promise(r => c.toBlob(r, png ? "image/png" : "image/jpeg", 0.86));
+}
+
+function renderMyAssets() {
+  const box = $("#myAssets"); box.innerHTML = "";
+  const list = Object.values(MY);
+  if (!list.length) { box.innerHTML = '<p class="note" style="grid-column:1/-1;margin:0">아직 올린 자료가 없어요.</p>'; return; }
+  for (const a of list) {
+    const c = document.createElement("div"); c.className = "card";
+    const th = document.createElement("div"); th.className = "th" + (a.type === "image" && /png/.test(a.blob ? a.blob.type : a.url.slice(0, 30)) ? " png" : "");
+    if (a.type === "image") th.style.backgroundImage = `url("${a.url}")`; else th.textContent = "♪";
+    const nm = document.createElement("input"); nm.className = "nm"; nm.value = a.name; nm.title = "이름을 바꾸려면 고쳐 쓰고 Enter";
+    nm.onchange = async () => {
+      const v = nm.value.replace(/["'\\]/g, "").trim();
+      if (!v || v === a.name) { nm.value = a.name; return; }
+      if (MY[v] || BUILTIN[v]) { toast("이미 있는 이름이에요."); nm.value = a.name; return; }
+      if (!PLAY) { await DB.del(a.name); await DB.put({ name: v, type: a.type, blob: a.blob }); }
+      delete MY[a.name]; a.name = v; MY[v] = a; renderMyAssets(); toast(`이름을 '${v}'(으)로 바꿨어요.`);
+    };
+    const row = document.createElement("div"); row.className = "row";
+    const b1 = document.createElement("button"); b1.textContent = a.type === "audio" ? "▶ 듣기" : "복사";
+    b1.onclick = () => a.type === "audio" ? previewAudio(a.url) : copyName(a.name);
+    const b2 = document.createElement("button"); b2.textContent = "지우기";
+    b2.onclick = async () => { if (!await modal({ title: "자료 지우기", text: `'${a.name}'을(를) 지울까요?`, ok: "지우기" })) return; if (!PLAY) await DB.del(a.name); delete MY[a.name]; renderMyAssets(); };
+    row.append(b1, b2); c.append(th, nm, row); box.append(c);
+  }
+}
+function copyName(n) { const s = `"${n}"`; (navigator.clipboard ? navigator.clipboard.writeText(s) : Promise.reject()).then(() => toast(`${s} 복사했어요`), () => toast(`이름 : ${s}`)); }
+let preview = null;
+function previewAudio(url) { if (preview) { preview.pause(); preview = null; return; } preview = new Audio(url); preview.play(); preview.onended = () => preview = null; }
+function renderBuiltins() {
+  const bi = $("#baseImgs"), bs = $("#baseSnds");
+  for (const n in BUILTIN) {
+    const c = document.createElement("div"); c.className = "card";
+    if (BUILTIN[n] === "mp3") {
+      c.innerHTML = `<div class="nm"><span>♪ ${n}</span></div><div class="row"><button>▶ 듣기</button><button>복사</button></div>`;
+      c.querySelector(".nm").title = BUILTIN_DESC[n];
+      const [p, cp] = c.querySelectorAll("button"); p.onclick = () => previewAudio(builtinURL(n)); cp.onclick = () => copyName(n);
+      bs.append(c);
+    } else {
+      c.innerHTML = `<div class="th ${BUILTIN[n]}" style="background-image:url('${builtinURL(n)}')"></div><div class="nm"><span>${n}</span></div>`;
+      c.style.cursor = "pointer"; c.onclick = () => copyName(n); bi.append(c);
+    }
+  }
+}
+$("#bUp").onclick = () => $("#fUp").click();
+$("#fUp").onchange = async e => {
+  const added = [];
+  for (const f of e.target.files) {
+    const base = f.name.replace(/\.[^.]+$/, "");
+    if (f.type.startsWith("image/")) added.push(await addAsset(base, "image", await shrinkImage(f)));
+    else if (f.type.startsWith("audio/")) {
+      if (f.size > 8e6) { toast(`${f.name} : 소리 파일이 너무 커요 (8MB 이하)`); continue; }
+      added.push(await addAsset(base, "audio", f));
+    }
+  }
+  e.target.value = "";
+  if (added.length) toast(`${added.join(", ")} 올렸어요`);
+};
+let rec = null;
+$("#bRec").onclick = async () => {
+  const b = $("#bRec");
+  if (rec) { rec.stop(); return; }
+  try {
+    const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
+    const chunks = []; rec = new MediaRecorder(stream);
+    rec.ondataavailable = e => chunks.push(e.data);
+    const t0 = Date.now(); const tick = setInterval(() => b.textContent = `■ 멈추기 (${Math.floor((Date.now() - t0) / 1000)}초)`, 300);
+    rec.onstop = async () => {
+      clearInterval(tick); stream.getTracks().forEach(t => t.stop()); rec = null;
+      b.className = "btn"; b.textContent = "🎙 녹음하기";
+      const blob = new Blob(chunks, { type: chunks[0] ? chunks[0].type : "audio/webm" });
+      let i = 1; while (MY["녹음" + i]) i++;
+      const nm = await addAsset("녹음" + i, "audio", blob);
+      toast(`'${nm}'(으)로 저장했어요. 이름 칸에서 바꿀 수 있어요.`);
+    };
+    rec.start(); b.className = "btn rec"; b.textContent = "■ 멈추기 (0초)";
+  } catch (e) { toast("마이크를 쓸 수 없어요. 브라우저의 마이크 허용을 확인하세요."); }
+};
+
+/* ---------------- 명령어 도움말 ---------------- */
+const HELP = [
+  ["화면", [
+    ['배경("교실")', '배경 그림을 바꿔요. "검정", "흰색", "남색" 같은 색 이름도 쓸 수 있어요.'],
+    ['인물("학생1", "오른쪽")', '인물을 "왼쪽", "가운데", "오른쪽" 중 한 곳에 세워요. 위치를 안 쓰면 가운데예요.'],
+    ['인물숨기기("오른쪽")', '그 위치의 인물을 숨겨요. 괄호 안을 비우면 모두 숨겨요.']]],
+  ["대사와 선택", [
+    ['말하기("민준", "안녕?")', '이름표와 함께 대사를 보여 줘요.'],
+    ['설명("밤 10시가 되었다.")', '이름표 없이 상황을 설명해요.'],
+    ['답 = 선택("어떻게 할까?", ["간다", "안 간다"])', '보기를 버튼으로 보여 주고, 고른 글자를 돌려줘요. if 답 == "간다": 처럼 이어 쓰세요.'],
+    ['이름 = 입력("이름을 써 주세요.")', '글자를 입력받아요. input( )을 써도 똑같이 동작해요. 숫자로 쓰려면 int( )로 바꾸세요.']]],
+  ["소리", [
+    ['음악("잔잔")', '배경 음악을 반복해서 틀어요. 다른 음악을 부르면 바뀌어요.'],
+    ['음악끄기()', '배경 음악을 꺼요.'],
+    ['효과음("쾅")', '효과음을 한 번 들려줘요.'],
+    ['목소리("민준", 높이=1.3, 빠르기=1.1)', '그 이름의 대사를 컴퓨터 목소리로 읽어 줘요. 높이·빠르기는 0.5~2 정도. 설명도 읽히려면 목소리("설명")을 쓰세요.']]],
+  ["효과와 상태", [
+    ['흔들기()', '화면을 흔들어요.'],
+    ['번쩍()', '화면이 번쩍해요. 번쩍("빨강")처럼 색도 고를 수 있어요.'],
+    ['기다리기(2)', '2초 동안 기다려요.'],
+    ['표시("용기", 용기)', '화면 왼쪽 위에 이름과 값을 띄워요. 값이 바뀌면 다시 불러 주세요.'],
+    ['표시지우기("용기")', '띄운 값을 지워요. 괄호 안을 비우면 모두 지워요.']]],
+  ["끝내기", [
+    ['엔딩("용감한 탈출")', '게임을 끝내고 엔딩 이름을 보여 줘요. 모은 엔딩 수도 함께 나와요.']]],
+  ["파이썬 문법도 그대로", [
+    ['용기 = 용기 + 10', '변수에 값을 넣고 바꿀 수 있어요.'],
+    ['가방 = []\n가방.append("손전등")\nif "손전등" in 가방:\n    설명("손전등이 있다!")', '리스트에 물건을 넣고, in으로 들어 있는지 확인해요.'],
+    ['for 물건 in 가방:\n    설명(물건)', '리스트 안의 값을 하나씩 꺼내 반복해요.'],
+    ['import random\n주사위 = random.randint(1, 6)', '무작위 사건을 만들 수 있어요. random.choice(리스트)도 돼요.'],
+    ['print(용기)', '실행 기록 창에 값을 출력해요. 오류를 찾을 때 쓰세요.']]]
+];
+function renderHelp() {
+  const box = $("#helpList");
+  box.innerHTML = '<p class="note" style="margin:0 0 4px;font-size:13px;color:var(--sub);line-height:1.6">회색 상자를 누르면 코드의 커서 위치에 들어가요.</p>';
+  for (const [g, items] of HELP) {
+    const h = document.createElement("div"); h.className = "cmdgrp"; h.textContent = g; box.append(h);
+    for (const [ex, ds] of items) {
+      const d = document.createElement("div"); d.className = "cmd";
+      const b = document.createElement("button"); b.className = "ex"; b.textContent = ex; b.onclick = () => insertSnippet(ex);
+      const p = document.createElement("div"); p.className = "ds"; p.textContent = ds;
+      d.append(b, p); box.append(d);
+    }
+  }
+}
+
+/* ---------------- 편집기 ---------------- */
+const ta = $("#code"), gut = $("#gutter"), hl = $("#hl");
+let errLine = null;
+function renderGutter() {
+  const n = ta.value.split("\n").length; let s = "";
+  for (let i = 1; i <= n; i++) s += (i === errLine ? `<span class="err">${i}</span>` : i) + "\n";
+  gut.innerHTML = s; syncScroll();
+}
+function syncScroll() { gut.scrollTop = ta.scrollTop; if (errLine) hl.style.top = (10 + (errLine - 1) * 22 - ta.scrollTop) + "px"; }
+function setErrLine(l) { errLine = l; hl.style.display = l ? "block" : "none"; renderGutter(); }
+function gotoLine(l) {
+  showTab("code"); const lines = ta.value.split("\n"); let p = 0;
+  for (let i = 0; i < l - 1 && i < lines.length; i++) p += lines[i].length + 1;
+  ta.focus(); ta.setSelectionRange(p, p + (lines[l - 1] || "").length);
+  ta.scrollTop = Math.max(0, (l - 6) * 22); syncScroll();
+}
+function insertText(s) { ta.focus(); if (!document.execCommand("insertText", false, s)) ta.setRangeText(s, ta.selectionStart, ta.selectionEnd, "end"); onEdit(); }
+function insertSnippet(ex) {
+  showTab("code");
+  const v = ta.value, p = ta.selectionStart;
+  const ls = v.lastIndexOf("\n", p - 1) + 1; const cur = v.slice(ls, p);
+  const ind = (cur.match(/^ */) || [""])[0];
+  const body = ex.split("\n").map((l, i) => i ? ind + l : l).join("\n");
+  if (cur.trim() === "") insertText(body + "\n" + ind);
+  else { ta.setSelectionRange(v.indexOf("\n", p) < 0 ? v.length : v.indexOf("\n", p), v.indexOf("\n", p) < 0 ? v.length : v.indexOf("\n", p)); insertText("\n" + ind + body); }
+}
+ta.addEventListener("keydown", e => {
+  if (e.isComposing || e.keyCode === 229) return;
+  if ((e.ctrlKey || e.metaKey) && e.key === "Enter") { e.preventDefault(); startGame(); return; }
+  if (e.key === "Tab") {
+    e.preventDefault();
+    const v = ta.value, s = ta.selectionStart, en = ta.selectionEnd;
+    if (s === en && !e.shiftKey) { insertText("    "); return; }
+    const ls = v.lastIndexOf("\n", s - 1) + 1; const le = v.indexOf("\n", en - (en > s && v[en - 1] === "\n" ? 1 : 0)); const end = le < 0 ? v.length : le;
+    const block = v.slice(ls, end).split("\n").map(l => e.shiftKey ? l.replace(/^ {1,4}/, "") : "    " + l).join("\n");
+    ta.setSelectionRange(ls, end); insertText(block); ta.setSelectionRange(ls, ls + block.length);
+    return;
+  }
+  if (e.key === "Enter" && !e.shiftKey) {
+    const v = ta.value, s = ta.selectionStart; const ls = v.lastIndexOf("\n", s - 1) + 1; const line = v.slice(ls, s);
+    let ind = (line.match(/^ */) || [""])[0]; if (/:\s*(#.*)?$/.test(line)) ind += "    ";
+    e.preventDefault(); insertText("\n" + ind);
+  }
+  if (e.key === "Backspace" && ta.selectionStart === ta.selectionEnd) {
+    const v = ta.value, s = ta.selectionStart; const ls = v.lastIndexOf("\n", s - 1) + 1; const pre = v.slice(ls, s);
+    if (pre.length >= 4 && /^ +$/.test(pre) && pre.length % 4 === 0) { e.preventDefault(); ta.setSelectionRange(s - 4, s); insertText(""); }
+  }
+});
+let saveT = null;
+function onEdit() {
+  renderGutter(); if (errLine) setErrLine(null);
+  if (PLAY) return;
+  $("#saveState").textContent = "저장 중..."; clearTimeout(saveT);
+  saveT = setTimeout(() => { try { localStorage.setItem("py-story-code", ta.value); $("#saveState").textContent = "자동 저장됨"; } catch (e) { $("#saveState").textContent = "저장 공간이 부족해요"; } }, 500);
+}
+ta.addEventListener("input", onEdit);
+ta.addEventListener("scroll", syncScroll);
+function setCode(s) { ta.value = s; ta.scrollTop = 0; onEdit(); updateCover(); }
+function showTab(t) { document.querySelectorAll(".tab").forEach(b => b.classList.toggle("on", b.dataset.t === t)); document.querySelectorAll(".pane").forEach(p => p.classList.toggle("on", p.id === "p-" + t)); }
+document.querySelectorAll(".tab").forEach(b => b.onclick = () => showTab(b.dataset.t));
+
+/* ---------------- 파이썬 준비 ---------------- */
+let pyP = null, runFn = null;
+function loadScript(src) { return new Promise((res, rej) => { const s = document.createElement("script"); s.src = src; s.onload = res; s.onerror = rej; document.head.append(s); }); }
+function getPy() {
+  if (pyP) return pyP;
+  pyP = (async () => {
+    let index = BASE + "pyodide/";
+    try { await loadScript(index + "pyodide.js"); } catch (e) { index = PYODIDE_CDN; await loadScript(index + "pyodide.js"); }
+    const py = await loadPyodide({ indexURL: index });
+    py.runPython($("#engine-py").textContent);
+    runFn = py.globals.get("_run");
+    return py;
+  })();
+  pyP.catch(() => { pyP = null; });
+  return pyP;
+}
+
+/* ---------------- 게임 무대 ---------------- */
+const S = {
+  bgFlip: false, music: null, musicName: "", voices: {}, hud: {}, fast: false, voiceOn: true,
+  slots: {}
+};
+const POS = { "왼쪽": 20, "가운데": 50, "오른쪽": 80 };
+function resetStage() {
+  $("#bgA").className = "bg"; $("#bgB").className = "bg"; $("#chars").innerHTML = ""; S.slots = {};
+  $("#hud").innerHTML = ""; S.hud = {}; S.voices = {};
+  $("#dlg").className = "dlg"; ["#choice", "#inbox", "#ending", "#cover"].forEach(s => $(s).classList.remove("on"));
+  $("#errbar").classList.remove("on"); stopMusic(); speechSynthesis.cancel();
+}
+function setBg(v) {
+  const next = S.bgFlip ? $("#bgA") : $("#bgB"), prev = S.bgFlip ? $("#bgB") : $("#bgA"); S.bgFlip = !S.bgFlip;
+  if (v.startsWith("color:")) { next.style.backgroundImage = "none"; next.style.backgroundColor = v.slice(6); }
+  else { next.style.backgroundColor = "#000"; next.style.backgroundImage = `url("${assetURL(v)}")`; }
+  next.style.zIndex = 1; prev.style.zIndex = 0; next.classList.add("on");
+  setTimeout(() => prev.classList.remove("on"), 750);
+}
+function setChar(name, pos) {
+  let img = S.slots[pos];
+  if (!img) { img = document.createElement("img"); img.style.left = POS[pos] + "%"; $("#chars").append(img); S.slots[pos] = img; }
+  const url = assetURL(name);
+  img.classList.toggle("photo", !!MY[name] && !(MY[name].blob ? /png|gif|webp/.test(MY[name].blob.type) : /^data:image\/(png|gif|webp)/.test(MY[name].url)));
+  if (img.dataset.n === name && img.classList.contains("on")) return;
+  img.classList.remove("on"); img.dataset.n = name;
+  img.onload = () => img.classList.add("on"); img.src = url; if (img.complete) img.classList.add("on");
+}
+function hideChar(pos) { for (const p in S.slots) if (!pos || p === pos) { S.slots[p].classList.remove("on"); S.slots[p].dataset.n = ""; } }
+function playMusic(name) {
+  if (name === S.musicName) return;
+  stopMusic(); if (!name) return;
+  const a = new Audio(assetURL(name)); a.loop = true; a.volume = 0; a.play().catch(() => {});
+  S.music = a; S.musicName = name;
+  let v = 0; const f = setInterval(() => { v = Math.min(0.55, v + 0.05); a.volume = v; if (v >= 0.55 || S.music !== a) clearInterval(f); }, 80);
+}
+function stopMusic() {
+  const a = S.music; S.music = null; S.musicName = "";
+  if (!a) return; let v = a.volume; const f = setInterval(() => { v -= 0.06; if (v <= 0) { a.pause(); clearInterval(f); } else a.volume = v; }, 60);
+}
+function sfx(name) { const a = new Audio(assetURL(name)); a.volume = 0.9; a.play().catch(() => {}); }
+let koVoices = [];
+function loadVoices() { koVoices = speechSynthesis.getVoices().filter(v => /^ko/i.test(v.lang)); }
+if ("speechSynthesis" in window) { loadVoices(); speechSynthesis.onvoiceschanged = loadVoices; }
+function speak(who, text) {
+  if (!S.voiceOn || !("speechSynthesis" in window)) return;
+  const key = who || "설명"; const v = S.voices[key]; if (!v) return;
+  speechSynthesis.cancel();
+  const u = new SpeechSynthesisUtterance(text); u.lang = "ko-KR"; u.pitch = v.pitch; u.rate = v.rate;
+  if (koVoices.length) u.voice = koVoices[v.idx % koVoices.length];
+  speechSynthesis.speak(u);
+}
+function setHud(name, val) {
+  if (val === null) { if (name) delete S.hud[name]; else S.hud = {}; }
+  else S.hud[name] = val;
+  $("#hud").innerHTML = ""; for (const k in S.hud) { const d = document.createElement("div"); d.textContent = k; const b = document.createElement("b"); b.textContent = S.hud[k]; d.append(b); $("#hud").append(d); }
+}
+
+/* 대사 : 글자가 하나씩 나오고, 누르면 다음으로 */
+let advance = null;
+function say(who, text, tok) {
+  return new Promise(res => {
+    const d = $("#dlg"), w = $("#who"), t = $("#txt");
+    d.className = "dlg on"; w.textContent = who; t.classList.toggle("nar", !who); t.textContent = "";
+    speak(who, text);
+    let i = 0, typing = true;
+    const chars = [...text];
+    const fin = () => { typing = false; clearInterval(h); t.textContent = text; d.classList.add("done"); if (S.fast) setTimeout(() => advance && advance(), 380); };
+    const h = setInterval(() => { if (G.token !== tok) { clearInterval(h); return res(); } i++; t.textContent = chars.slice(0, i).join(""); if (i >= chars.length) fin(); }, S.fast ? 4 : 28);
+    advance = () => { if (G.token !== tok) { advance = null; return res(); } if (typing) { fin(); return; } advance = null; speechSynthesis.cancel(); d.classList.remove("done"); res(); };
+  });
+}
+$("#screen").addEventListener("click", e => { if (e.target.closest(".ov")) return; if (advance) advance(); });
+document.addEventListener("keydown", e => {
+  if (e.target === ta || e.target.tagName === "INPUT" || $("#modal").classList.contains("on")) return;
+  if ((e.key === " " || e.key === "Enter") && advance) { e.preventDefault(); advance(); }
+});
+function askChoice(q, opts, tok) {
+  return new Promise(res => {
+    $("#dlg").classList.remove("done");
+    const ov = $("#choice"); ov.innerHTML = ""; const qd = document.createElement("div"); qd.className = "q"; qd.textContent = q; ov.append(qd);
+    const shown = Date.now();  // 대사를 넘기던 클릭이 보기를 잘못 고르지 않도록 잠깐 기다려요
+    opts.forEach((o, i) => { const b = document.createElement("button"); b.className = "opt"; b.textContent = o; b.onclick = e => { e.stopPropagation(); if (Date.now() - shown < 450) return; ov.classList.remove("on"); sfxClick(); res(i); }; ov.append(b); });
+    ov.classList.add("on");
+  });
+}
+function sfxClick() { try { const c = new (window.AudioContext || window.webkitAudioContext)(); const o = c.createOscillator(), g = c.createGain(); o.frequency.value = 880; g.gain.setValueAtTime(.08, c.currentTime); g.gain.exponentialRampToValueAtTime(.0001, c.currentTime + .12); o.connect(g).connect(c.destination); o.start(); o.stop(c.currentTime + .13); } catch (e) {} }
+function askInput(q) {
+  return new Promise(res => {
+    const ov = $("#inbox"); ov.innerHTML = "";
+    const qd = document.createElement("div"); qd.className = "q"; qd.textContent = q || "입력해 주세요.";
+    const inp = document.createElement("input"); inp.maxLength = 40;
+    const b = document.createElement("button"); b.className = "opt"; b.textContent = "확인"; b.style.minWidth = "20cqw";
+    const go = () => { const v = inp.value.trim(); if (!v) { inp.focus(); return; } ov.classList.remove("on"); res(v); };
+    b.onclick = e => { e.stopPropagation(); go(); };
+    inp.onkeydown = e => { if (e.key === "Enter" && !e.isComposing) go(); };
+    ov.append(qd, inp, b); ov.classList.add("on"); setTimeout(() => inp.focus(), 50);
+  });
+}
+function shake() { const s = $("#screen"); s.classList.remove("shake"); void s.offsetWidth; s.classList.add("shake"); }
+function flash(col) { const f = $("#flash"); f.style.background = col; f.classList.remove("go"); void f.offsetWidth; f.classList.add("go"); }
+
+/* 엔딩 모으기 */
+function endingNames(code) { const set = []; const re = /엔딩\(\s*["']([^"'{}]+)["']\s*\)/g; let m; while ((m = re.exec(code))) if (!set.includes(m[1])) set.push(m[1]); return set; }
+function hashStr(s) { let h = 0; for (const c of s) h = (h * 31 + c.charCodeAt(0)) | 0; return (h >>> 0).toString(36); }
+function showEnding(title, code) {
+  const all = endingNames(code); const key = "py-story-end-" + hashStr(all.join("|"));
+  let got = []; try { got = JSON.parse(localStorage.getItem(key) || "[]"); } catch (e) {}
+  if (title && !got.includes(title)) got.push(title);
+  try { localStorage.setItem(key, JSON.stringify(got)); } catch (e) {}
+  const ov = $("#ending"); ov.innerHTML = "";
+  const lab = document.createElement("div"); lab.className = "lab"; lab.textContent = "ENDING";
+  const tt = document.createElement("div"); tt.className = "tt"; tt.textContent = title || "끝";
+  ov.append(lab, tt);
+  if (all.length > 1) {
+    const col = document.createElement("div"); col.className = "col"; col.textContent = `모은 엔딩 ${all.filter(n => got.includes(n)).length} / ${all.length}`;
+    const chips = document.createElement("div"); chips.className = "chips";
+    all.forEach(n => { const s = document.createElement("span"); const has = got.includes(n); s.className = n === title ? "now" : has ? "" : "no"; s.textContent = has ? n : "???"; chips.append(s); });
+    ov.append(col, chips);
+  }
+  const b = document.createElement("button"); b.textContent = "↺ 처음부터 다시"; b.onclick = e => { e.stopPropagation(); startGame(); };
+  ov.append(b); $("#dlg").classList.remove("on"); ov.classList.add("on");
+}
+
+/* ---------------- 실행 : 선택할 때마다 처음부터 다시 돌려 같은 지점까지 이어 가요 ---------------- */
+let G = { token: null };
+function logClear() { $("#console").innerHTML = '<div class="t">실행 기록</div>'; }
+function log(html, cls) { const d = document.createElement("div"); if (cls) d.className = cls; d.innerHTML = html; $("#console").append(d); $("#console").scrollTop = 1e9; return d; }
+const esc = s => String(s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+let printed = 0;
+async function startGame() {
+  const code = ta.value; setErrLine(null);
+  G = { token: Symbol(), code, seed: Math.floor(Math.random() * 1e9), answers: [], pos: 0, events: [] };
+  resetStage(); logClear(); printed = 0;
+  const btn = $("#bRun");
+  if (!pyP) { btn.disabled = true; btn.textContent = "파이썬 준비 중..."; log("파이썬을 불러오는 중이에요. 처음 한 번만 조금 걸려요.", "hint"); }
+  try { await getPy(); }
+  catch (e) { log("파이썬을 불러오지 못했어요. 인터넷 연결을 확인하고 다시 실행해 보세요.", "er"); btn.disabled = false; btn.textContent = "▶ 실행"; return; }
+  btn.disabled = false; btn.textContent = "▶ 다시 실행";
+  if (!PLAY || editing) log("▶ 처음부터 실행했어요.", "ok");
+  await step(G.token);
+}
+async function step(tok) {
+  const py = await getPy(); if (tok !== G.token) return;
+  let r;
+  try { r = JSON.parse(runFn(G.code, JSON.stringify(G.answers), G.seed, JSON.stringify(assetMap()))); }
+  catch (e) { log("실행기에 문제가 생겼어요 : " + esc(e.message), "er"); return; }
+  if (tok !== G.token) return;
+  G.events = r.events; G.status = r.status; G.error = r.error;
+  for (; printed < r.out.length; printed++) log(esc(r.out[printed]), "out");
+  await play(tok);
+}
+async function play(tok) {
+  while (G.pos < G.events.length) {
+    if (tok !== G.token) return;
+    const e = G.events[G.pos], last = G.pos === G.events.length - 1;
+    if (e[0] === "choice" || e[0] === "input") {
+      if (last && G.status === "need") {
+        const a = e[0] === "choice" ? await askChoice(e[1], e[2], tok) : await askInput(e[1]);
+        if (tok !== G.token) return;
+        G.answers.push(a); G.pos++;
+        if (e[0] === "choice") log(`<span class="hint">선택 : ${esc(e[2][a])}</span>`);
+        return step(tok);
+      }
+      G.pos++; continue;
+    }
+    await apply(e, tok); G.pos++;
+  }
+  if (tok !== G.token) return;
+  if (G.status === "error") showError(G.error);
+  else if (G.status === "end") {
+    const lastE = G.events[G.events.length - 1];
+    const title = lastE && lastE[0] === "end" ? lastE[1] : null;
+    if (!title) { $("#dlg").classList.remove("on"); }
+    showEnding(title, G.code);
+    log(title ? `엔딩 '${esc(title)}'에 도착했어요.` : "코드의 마지막 줄까지 실행했어요. 엔딩( )을 쓰면 엔딩 이름이 나와요.", "ok");
+  }
+}
+async function apply(e, tok) {
+  const [k, a, b, c] = e;
+  if (k === "bg") setBg(a);
+  else if (k === "char") setChar(a, b);
+  else if (k === "hide") hideChar(a);
+  else if (k === "say") await say(a, b, tok);
+  else if (k === "music") playMusic(a);
+  else if (k === "sfx") sfx(a);
+  else if (k === "voice") { if (!S.voices[a]) S.voices[a] = { idx: Object.keys(S.voices).length }; S.voices[a].pitch = b; S.voices[a].rate = c; }
+  else if (k === "wait") await sleep(a * 1000 / (S.fast ? 4 : 1));
+  else if (k === "shake") shake();
+  else if (k === "flash") flash(a);
+  else if (k === "hud") setHud(a, b);
+  else if (k === "end") {}
+}
+function showError(er) {
+  if (!er) return;
+  const line = er.line;
+  const d = log(`<b>⚠ ${line ? line + "번째 줄" : "코드"}</b> : ${esc(er.msg)}` + (er.detail && !er.detail.startsWith("게임오류") ? `<div class="d">${esc(er.detail)}</div>` : ""), "er");
+  if (line) { d.title = "눌러서 그 줄로 가기"; d.onclick = () => gotoLine(line); }
+  const bar = $("#errbar"); bar.textContent = `⚠ ${line ? line + "번째 줄에서 " : ""}멈췄어요. 아래 실행 기록을 확인하세요.`;
+  if (PLAY && !editing) bar.textContent = "⚠ 게임 코드에 오류가 있어요.";
+  bar.classList.add("on");
+  if (line && (!PLAY || editing)) { setErrLine(line); gotoLine(line); }
+}
+
+/* ---------------- 버튼 ---------------- */
+$("#bRun").onclick = () => startGame();
+document.addEventListener("click", e => { const b = e.target.closest("header button"); if (b) b.blur(); });
+$("#cover").onclick = () => startGame();
+$("#bFast").onclick = () => { S.fast = !S.fast; $("#bFast").classList.toggle("on", S.fast); if (S.fast && advance) advance(); };
+$("#bVoice").onclick = () => { S.voiceOn = !S.voiceOn; $("#bVoice").textContent = S.voiceOn ? "🔊 목소리 켬" : "🔇 목소리 끔"; if (!S.voiceOn) speechSynthesis.cancel(); };
+$("#bFull").onclick = () => { const st = $("#stage"); if (document.fullscreenElement) document.exitFullscreen(); else st.requestFullscreen && st.requestFullscreen(); };
+function gameTitle() { const m = ta.value.match(/^#[ \t]*(?:게임[ \t]*제목|예시 게임)[ \t]*:[ \t]*(\S.*)$/m); return m ? m[1].trim() : ""; }
+function updateCover() { const t = gameTitle(); $("#coverTitle").textContent = t || "파이썬으로 만드는 이야기 게임"; if (PLAY && !editing) document.title = t || document.title; }
+$("#bSample").onclick = async () => { if (await modal({ title: "예시 게임 열기", text: "지금 쓰고 있는 코드가 예시 게임으로 바뀌어요.\n필요하면 먼저 '게임 파일로 저장'을 해 두세요.", ok: "열기" })) { setCode($("#sample-py").textContent.trim() + "\n"); resetStage(); $("#cover").classList.add("on"); } };
+$("#bNew").onclick = async () => { if (await modal({ title: "새로 만들기", text: "지금 쓰고 있는 코드가 지워지고 새 틀로 바뀌어요.\n필요하면 먼저 '게임 파일로 저장'을 해 두세요.\n(내 자료는 그대로 남아요.)", ok: "새로 만들기" })) { setCode($("#starter-py").textContent.trim() + "\n"); resetStage(); $("#cover").classList.add("on"); } };
+$("#bSave").onclick = async () => {
+  const name = await modal({ title: "게임 파일로 저장", text: "파일 하나에 코드와 내 자료가 모두 들어가요.\n이 파일을 제출하거나, 더블클릭해 바로 플레이할 수 있어요.", input: gameTitle() || "내 이야기 게임", ok: "저장" });
+  if (!name) return;
+  const assets = [];
+  for (const a of Object.values(MY)) assets.push({ name: a.name, type: a.type, data: a.data || await blobToData(a.blob) });
+  const data = { v: 1, title: name, base: BASE.startsWith("http") ? BASE : (DATA && DATA.base) || BASE, code: ta.value, assets, saved: new Date().toISOString() };
+  const json = JSON.stringify(data).replace(/</g, "\\u003c");
+  const html = PAGE_SRC.replace(/(<script id="game-data" type="application\/json">)[\s\S]*?(<\/script>)/, (m, a, b) => a + json + b);
+  const blob = new Blob([html], { type: "text/html" });
+  const link = document.createElement("a"); link.href = URL.createObjectURL(blob); link.download = name.replace(/[\\/:*?"<>|]/g, "_") + ".html"; link.click();
+  setTimeout(() => URL.revokeObjectURL(link.href), 4000);
+  toast(`'${link.download}' 파일을 내려받았어요`);
+};
+$("#bLoad").onclick = () => $("#fLoad").click();
+$("#fLoad").onchange = async e => {
+  const f = e.target.files[0]; e.target.value = ""; if (!f) return;
+  const txt = await f.text(); const m = txt.match(/<script id="game-data" type="application\/json">([\s\S]*?)<\/script>/);
+  let d = null; try { d = m && JSON.parse(m[1]); } catch (er) {}
+  if (!d || !d.code) { await modal({ title: "불러오기", text: "이 페이지에서 저장한 게임 파일이 아니에요.", cancel: null }); return; }
+  if (!await modal({ title: "게임 불러오기", text: `'${d.title}'을(를) 불러올까요?\n지금 쓰고 있는 코드와 내 자료가 이 파일의 것으로 바뀌어요.`, ok: "불러오기" })) return;
+  await DB.clear();
+  for (const a of d.assets || []) await DB.put({ name: a.name, type: a.type, blob: await dataToBlob(a.data) });
+  await loadMyAssets(); setCode(d.code); resetStage(); $("#cover").classList.add("on"); toast("불러왔어요");
+};
+$("#bCode").onclick = () => { editing = !editing; document.body.classList.toggle("play", !editing); $("#bCode").textContent = editing ? "게임만 보기" : "코드 보기"; $("#bCode").classList.toggle("playonly", !editing); renderGutter(); };
+
+/* ---------------- 시작 ---------------- */
+renderBuiltins(); renderHelp();
+if (PLAY) {
+  document.body.classList.add("play", "file");
+  ta.value = DATA.code; document.title = DATA.title || document.title;
+  $("#coverTitle").textContent = DATA.title || gameTitle() || "이야기 게임";
+  $("#coverSub").textContent = "화면을 누르면 시작해요";
+  $("#bRun").textContent = "▶ 시작";
+} else {
+  let saved = null; try { saved = localStorage.getItem("py-story-code"); } catch (e) {}
+  ta.value = saved || ($("#sample-py").textContent.trim() + "\n");
+  updateCover();
+}
+renderGutter(); loadMyAssets();
+setTimeout(() => getPy().catch(() => {}), 300);
+</script>
+</body>
+</html>
