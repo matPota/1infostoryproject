@@ -103,6 +103,7 @@ textarea{width:100%;min-height:86px;padding:11px 13px;border:1px solid var(--lin
       <div class="stats" id="cStats"></div>
       <div style="font-size:13.5px;font-weight:700;color:var(--sub)">쓴 문법</div><div class="chips" id="cSyntax"></div>
       <div style="font-size:13.5px;font-weight:700;color:var(--sub);margin-top:6px">엔딩</div><div class="chips" id="cEnds"></div>
+      <div class="test run" id="cSize">제출용 파일을 준비하는 중...</div>
       <div class="test run" id="cTest">자동 점검 준비 중...</div>
     </div>
   </section>
@@ -131,6 +132,7 @@ textarea{width:100%;min-height:86px;padding:11px 13px;border:1px solid var(--lin
     <div class="big">🎉</div>
     <h2>제출했어요!</h2>
     <p id="doneTxt" style="color:var(--sub)"></p>
+    <div id="doneLight" class="notice" style="display:none;text-align:left;margin-top:12px"></div>
     <div class="btns" style="justify-content:center;margin-top:16px">
       <button class="btn" id="bAgain">고쳐서 다시 제출하기</button>
       <a class="btn" href="./" style="text-decoration:none">게임 만들기로 돌아가기</a>
@@ -443,6 +445,9 @@ def _run(code, answers_json, seed, assets_json, got_json="[]"):
 <script>
 "use strict";
 const ENDPOINT = (window.SUBMIT_ENDPOINT || "").trim();
+const FALLBACK_URL = (window.FILE_FALLBACK_URL || "").trim();   // 큰 파일을 따로 받을 곳 (구글 폼·드라이브 주소, 없어도 됨)
+const LIMIT = 15 * 1048576;   // 한 번에 보내는 파일 크기 한도
+const mb = n => n >= 1048576 ? (n / 1048576).toFixed(1) + "MB" : Math.max(1, Math.round(n / 1024)) + "KB";
 const $ = s => document.querySelector(s);
 const esc = s => String(s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
 const BUILTIN = {
@@ -505,7 +510,7 @@ drop.addEventListener("dragover", e => { e.preventDefault(); drop.classList.add(
 drop.addEventListener("dragleave", () => drop.classList.remove("on"));
 drop.addEventListener("drop", e => { e.preventDefault(); drop.classList.remove("on"); const f = e.dataTransfer.files[0]; if (f) readFile(f); });
 async function readFile(f) {
-  if (f.size > 20e6) { alertBox("파일이 너무 커요 (20MB 이하). 긴 소리 파일을 줄여 보세요."); return; }
+  if (f.size > 300 * 1048576) { alertBox("파일이 너무 커요. 게임에서 쓰지 않는 자료를 지우고 다시 저장해 주세요."); return; }
   const html = await f.text(); const d = parseGame(html);
   if (!d) { alertBox("이야기 게임에서 '게임 파일로 저장'한 파일이 아니에요. 다시 골라 주세요."); return; }
   setGame(d, html, f.name);
@@ -555,7 +560,8 @@ function analyze(d) {
   has("len 함수", /\blen\(/.test(bare));
   has("사용자 정의 함수", /(^|\s)def\s/.test(bare));
   has("입력 처리", /입력\(|input\(/.test(bare));
-  const mine = d.assets || [];
+  const used = usedNames(code), exts = ["", ".png", ".jpg", ".jpeg", ".webp", ".gif", ".mp3", ".wav", ".m4a", ".webm"];
+  const mine = (d.assets || []).filter(a => exts.some(e => used.has(a.name + e)));   // 코드에서 실제로 쓴 자료만 세요
   const rec = mine.filter(a => a.type === "audio" && (/^녹음/.test(a.name) || /^data:audio\/webm/.test(a.data || ""))).length;
   const stats = {
     lines, scenes: n(/배경\(/g), talks: n(/말하기\(|설명\(/g), choices: n(/선택\(/g),
@@ -616,10 +622,48 @@ async function autoTest(d, stats, token) {
   return { tries: TRIES, finished, errors, reached: [...reached], total: all.length };
 }
 let GAME_TOKEN = null;
+/* 제출용 파일 : 쓰지 않는 자료는 빼고, 큰 그림은 줄여요 */
+function usedNames(code) {
+  const set = new Set(); const re = /(["'])((?:\\.|(?!\1)[^\\\n])*)\1/g; let m;
+  while ((m = re.exec(code))) set.add(m[2].trim());
+  return set;
+}
+const dataBytes = d => Math.round((d || "").length * 0.75);
+function squeeze(dataUrl) {
+  return new Promise(res => {
+    const img = new Image();
+    img.onload = () => {
+      const sc = Math.min(1, 1280 / Math.max(img.width, img.height));
+      const c = document.createElement("canvas"); c.width = Math.round(img.width * sc); c.height = Math.round(img.height * sc);
+      c.getContext("2d").drawImage(img, 0, 0, c.width, c.height);
+      const clear = /^data:image\/(png|gif|webp)/.test(dataUrl);
+      const out = c.toDataURL(clear ? "image/webp" : "image/jpeg", clear ? 0.82 : 0.8);
+      res(out.length < dataUrl.length ? out : dataUrl);
+    };
+    img.onerror = () => res(dataUrl); img.src = dataUrl;
+  });
+}
+function withData(html, data) {
+  return html.replace(/(<script id="game-data" type="application\/json">)[\s\S]*?(<\/script>)/, (x, a, b) => a + JSON.stringify(data).replace(/</g, "\\u003c") + b);
+}
+async function prepareFile(d, html) {
+  const used = usedNames(d.code), keep = [], removed = []; let squeezed = 0;
+  const exts = ["", ".png", ".jpg", ".jpeg", ".webp", ".gif", ".mp3", ".wav", ".m4a", ".webm"];
+  for (const a of d.assets || []) {
+    if (!exts.some(e => used.has(a.name + e))) { removed.push(a); continue; }
+    let data = a.data;
+    if (a.type === "image" && dataBytes(data) > 200 * 1024) { const nd = await squeeze(data); if (nd !== data) { data = nd; squeezed++; } }
+    keep.push({ name: a.name, type: a.type, data });
+  }
+  const full = withData(html, { ...d, assets: keep });
+  const light = withData(html, { ...d, title: (d.title || "") + " (가벼운 제출본)", assets: [], omitted: keep.map(a => a.name) });
+  const heavy = keep.map(a => [a.name, dataBytes(a.data)]).sort((x, y) => y[1] - x[1]).slice(0, 3);
+  return { full, light, removed, squeezed, origBytes: new Blob([html]).size, fullBytes: new Blob([full]).size, heavy };
+}
 async function setGame(d, html, fileName) {
   const stats = analyze(d);
   const token = Symbol(); GAME_TOKEN = token;
-  GAME = { title: (d.title || "내 이야기 게임").slice(0, 40), code: d.code, assets: d.assets || [], html, fileName, stats, test: null };
+  GAME = { title: (d.title || "내 이야기 게임").slice(0, 40), code: d.code, assets: d.assets || [], html, fileName, stats, test: null, prep: null };
   $("#card").classList.add("on");
   $("#cTitle").textContent = GAME.title;
   const by = (d.code.match(/만든이\(\s*["']([^"']+)["']/) || [])[1];
@@ -628,6 +672,16 @@ async function setGame(d, html, fileName) {
   $("#cStats").innerHTML = box.map(([v, l]) => `<div><b>${v}</b><span>${l}</span></div>`).join("");
   $("#cSyntax").innerHTML = stats.syntax.map(s => `<span>${esc(s)}</span>`).join("") || '<span style="background:#f1f3f9;color:#888">-</span>';
   $("#cEnds").innerHTML = stats.endings.map(s => `<span class="end">${esc(s)}</span>`).join("") || '<span style="background:#f1f3f9;color:#888">엔딩( )이 없어요</span>';
+  const sb = $("#cSize"); sb.className = "test run"; sb.textContent = "제출용 파일을 준비하는 중...";
+  const prep = await prepareFile(d, html); if (token !== GAME_TOKEN) return; GAME.prep = prep;
+  let st = `제출용 파일 ${mb(prep.fullBytes)}`;
+  const did = []; if (prep.removed.length) did.push(`쓰지 않는 자료 ${prep.removed.length}개 빼기`); if (prep.squeezed) did.push(`그림 ${prep.squeezed}개 줄이기`);
+  if (did.length) st += ` (원래 ${mb(prep.origBytes)}에서 ${did.join(", ")})`;
+  if (prep.fullBytes > LIMIT) {
+    sb.className = "test warn";
+    sb.innerHTML = esc(st) + `<br>⚠ 한 번에 보내기에는 커요. 답변과 코드는 자료를 뺀 '가벼운 제출본'으로 보내고, 전체 파일은 따로 올려 주세요.` +
+      (prep.heavy.length ? `<br>큰 자료 : ${prep.heavy.map(([n, b]) => esc(n) + " " + mb(b)).join(", ")} (긴 음악을 짧게 자르면 한 번에 낼 수 있어요)` : "");
+  } else { sb.className = "test good"; sb.textContent = "✓ " + st; }
   const tb = $("#cTest"); tb.className = "test run"; tb.textContent = "자동 점검 준비 중... (파이썬을 불러오고 있어요)";
   try {
     const r = await autoTest(d, stats, token); if (!r || token !== GAME_TOKEN) return;
@@ -668,31 +722,50 @@ $("#bSend").onclick = async () => {
   const eNo = ethics.findIndex(v => !v);
   if (eNo >= 0) return fail(`정보 윤리 점검 ${eNo + 1}번을 골라 주세요.`, $("#e" + eNo));
   if (!GAME.test && !confirm("자동 점검이 아직 끝나지 않았어요. 그래도 제출할까요?")) return;
+  if (!GAME.prep) return fail("제출용 파일을 준비하는 중이에요. 잠시 뒤 다시 눌러 주세요.");
   const s = GAME.stats;
-  const data = {
+  const base = {
     id: "g" + Date.now().toString(36) + Math.random().toString(36).slice(2, 8),
     sid, name, title: GAME.title,
-    fileB64: b64(GAME.html), fileKB: Math.round(GAME.html.length / 1024),
     lines: s.lines, scenes: s.scenes, talks: s.talks, choices: s.choices, endings: s.endings.join(", "), endCount: s.endings.length,
-    syntax: s.syntax.join(", "), mine: `그림 ${s.img} · 녹음 ${s.rec} · 소리 ${s.aud}`,
-    stats: statsText(s), test: testText(GAME.test), sentence: evidenceSentence(s),
+    syntax: s.syntax.join(", "), stats: statsText(s), test: testText(GAME.test), sentence: evidenceSentence(s),
     answers, ethics: ["출처 표기", "친구 허락", "내용 점검"].map((t, i) => `${t} : ${ethics[i].replace(/ \(.*\)$/, "")}`).join(" / ")
   };
-  const btn = $("#bSend"); btn.disabled = true; btn.textContent = "보내는 중...";
-  let ok = false;
-  try {
-    const r = await fetch(ENDPOINT, { method: "POST", body: JSON.stringify(data) });
-    const j = await r.json(); ok = !!j.ok; if (!ok) msg.textContent = j.msg || "제출하지 못했어요. 다시 시도해 주세요.";
-  } catch (e) {
-    try { await fetch(ENDPOINT, { method: "POST", mode: "no-cors", body: JSON.stringify(data) }); ok = true; }
-    catch (e2) { msg.textContent = "인터넷 연결을 확인하고 다시 눌러 주세요."; }
+  const mine = `그림 ${s.img} · 녹음 ${s.rec} · 소리 ${s.aud}`;
+  const pack = lightMode => ({ ...base, id: base.id + (lightMode ? "L" : ""),
+    fileB64: b64(lightMode ? GAME.prep.light : GAME.prep.full),
+    fileKB: Math.round((lightMode ? new Blob([GAME.prep.light]).size : GAME.prep.fullBytes) / 1024),
+    mine: lightMode ? `${mine} · 가벼운 제출본(자료 빠짐, 전체 ${mb(GAME.prep.fullBytes)})` : mine });
+  const btn = $("#bSend"); btn.disabled = true;
+  async function send(data, allowBlind) {
+    try {
+      const r = await fetch(ENDPOINT, { method: "POST", body: JSON.stringify(data) });
+      const j = await r.json(); return j.ok ? "ok" : (j.msg || "fail");
+    } catch (e) {
+      if (!allowBlind) return "fail";
+      try { await fetch(ENDPOINT, { method: "POST", mode: "no-cors", body: JSON.stringify(data) }); return "ok"; } catch (e2) { return "fail"; }
+    }
   }
+  let light = GAME.prep.fullBytes > LIMIT, res = "fail";
+  if (!light) {
+    btn.textContent = `보내는 중... (${mb(GAME.prep.fullBytes)})`;
+    res = await send(pack(false), GAME.prep.fullBytes < 3 * 1048576);
+    if (res !== "ok") light = true;   // 전체 파일이 안 가면 가벼운 제출본으로 다시
+  }
+  if (light) { btn.textContent = "답변과 코드를 보내는 중..."; res = await send(pack(true), true); }
   btn.disabled = false; btn.textContent = "제출하기";
-  if (ok) {
-    $("#form").style.display = "none"; $("#doneBox").style.display = "block";
-    $("#doneTxt").textContent = `${sid} ${name} · '${GAME.title}' 게임과 답변이 선생님께 전달됐어요.`;
-    window.scrollTo(0, 0);
-  }
+  if (res !== "ok") { msg.textContent = res === "fail" ? "제출하지 못했어요. 인터넷 연결을 확인하고 다시 눌러 주세요." : res; return; }
+  $("#form").style.display = "none"; $("#doneBox").style.display = "block";
+  let t = `${sid} ${name} · '${GAME.title}' 게임과 답변이 선생님께 전달됐어요.`;
+  const lb = $("#doneLight");
+  if (light) {
+    t = `${sid} ${name} · 답변과 게임 코드가 선생님께 전달됐어요.`;
+    lb.style.display = "block";
+    lb.innerHTML = `⚠ 게임 파일이 커서 그림·소리를 뺀 가벼운 제출본으로 보냈어요. <b>전체 게임 파일(${mb(GAME.prep.fullBytes)})은 따로 올려 주세요.</b>` +
+      (FALLBACK_URL ? `<br>아래 버튼을 누르면 구글 폼이 열려요. 학번·이름을 쓰고 저장해 둔 게임 파일만 올리면 돼요. 질문은 다시 쓰지 않아도 돼요.<br><a class="btn pri" style="display:inline-block;margin-top:10px;text-decoration:none" href="${esc(FALLBACK_URL)}" target="_blank">전체 파일 올리러 가기</a>` : "<br>올릴 곳은 선생님 안내를 따르세요.");
+  } else lb.style.display = "none";
+  $("#doneTxt").textContent = t;
+  window.scrollTo(0, 0);
 };
 $("#bAgain").onclick = () => { $("#doneBox").style.display = "none"; $("#form").style.display = "block"; window.scrollTo(0, 0); };
 setTimeout(() => getPy().catch(() => {}), 400);
