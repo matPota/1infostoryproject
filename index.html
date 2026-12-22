@@ -193,6 +193,7 @@ body.play .edonly{display:none}
 body:not(.play) .playonly{display:none}
 body.file .webonly{display:none}
 @media (max-width:1100px){#left{width:46%;min-width:300px}}
+@media (max-width:1480px){header{gap:5px;padding:8px 10px}.hb{padding:7px 9px;font-size:13px}.hb.run{padding:7px 12px;font-size:14px}.hb .lg,header .logo small{display:none}header .logo{font-size:15px;margin-right:4px}}
 </style>
 </head>
 <body>
@@ -201,13 +202,14 @@ body.file .webonly{display:none}
 <header>
   <div class="logo">이야기 게임 만들기<small>Python</small></div>
   <button class="hb run" id="bRun" title="처음부터 실행 (Ctrl+Enter)">▶ 실행</button>
-  <button class="hb" id="bFast" title="대사를 자동으로 빨리 넘겨요">⏩ 빨리 넘기기</button>
+  <button class="hb" id="bFast" title="대사를 자동으로 빨리 넘겨요">⏩ 빨리<span class="lg"> 넘기기</span></button>
   <button class="hb" id="bVoice" title="대사 읽어 주기 켜기/끄기">🔊 목소리 켬</button>
-  <button class="hb" id="bFull" title="게임 화면 크게 보기">⛶ 크게 보기</button>
+  <button class="hb" id="bFull" title="게임 화면 크게 보기">⛶ 크게<span class="lg"> 보기</span></button>
   <div class="sp"></div>
   <a class="hb edonly webonly" id="bManual" href="manual.html" target="_blank" style="text-decoration:none">📖 안내서</a>
   <button class="hb edonly webonly" id="bLearn">📘 따라 하기</button>
-  <button class="hb edonly makeonly" id="bSave">💾 게임 파일로 저장</button>
+  <a class="hb edonly webonly makeonly" id="bSubmit" href="submit.html" target="_blank" style="text-decoration:none">📮 제출하기</a>
+  <button class="hb edonly makeonly" id="bSave" title="게임 파일로 저장">💾 <span class="lg">게임 파일로 </span>저장</button>
   <button class="hb edonly webonly makeonly" id="bLoad">📂 불러오기</button>
   <button class="hb edonly webonly makeonly" id="bNew">새로 만들기</button>
   <button class="hb edonly webonly makeonly" id="bSample">예시 게임</button>

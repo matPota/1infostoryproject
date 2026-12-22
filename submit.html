@@ -1,0 +1,701 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>이야기 게임 제출하기</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
+<style>
+:root{--ink:#1c2030;--sub:#5d6475;--line:#e2e5ee;--navy:#1f2a55;--accent:#3b5bdb;--soft:#eef2ff;--red:#d6334a;--green:#1f8a5b;--warn:#fff6dc;--warnb:#efd27a;
+  --font:"Pretendard","Malgun Gothic","Apple SD Gothic Neo",sans-serif;--mono:"D2Coding","Consolas","Malgun Gothic",monospace}
+*{box-sizing:border-box}
+body{margin:0;font-family:var(--font);color:var(--ink);background:#f4f5f8;line-height:1.7;word-break:keep-all}
+header{background:linear-gradient(135deg,#1f2a55,#3a2f6b);color:#fff}
+header .wrap{padding:26px 20px 24px;display:flex;align-items:center;gap:16px}
+header h1{margin:0;font-size:26px;flex:1}
+header p{margin:4px 0 0;color:#d5dcf5;font-size:14.5px}
+header a{color:#fff;text-decoration:none;background:rgba(255,255,255,.14);border-radius:8px;padding:8px 12px;font-size:14px;font-weight:600;white-space:nowrap}
+.wrap{max-width:860px;margin:0 auto;padding:0 20px}
+main.wrap{padding-top:20px;padding-bottom:60px}
+section{background:#fff;border:1px solid var(--line);border-radius:16px;padding:22px 26px;margin-bottom:16px}
+h2{margin:0 0 4px;font-size:19px;display:flex;align-items:center;gap:10px}
+h2 .no{width:28px;height:28px;border-radius:50%;background:var(--navy);color:#fff;font-size:14px;display:flex;align-items:center;justify-content:center}
+.desc{color:var(--sub);font-size:14px;margin:0 0 14px}
+label.f{display:block;font-weight:700;font-size:14.5px;margin:12px 0 6px}
+input[type=text]{width:100%;padding:11px 13px;border:1px solid var(--line);border-radius:10px;font-size:16px;font-family:inherit;outline:none}
+input[type=text]:focus,textarea:focus{border-color:var(--accent);box-shadow:0 0 0 3px rgba(59,91,219,.12)}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.hint{font-size:13.5px;color:var(--sub);margin-top:5px;min-height:1.2em}
+.hint.ok{color:var(--green);font-weight:700}
+.hint.bad{color:var(--red);font-weight:700}
+.btn{border:1px solid var(--line);background:#fff;border-radius:10px;padding:10px 16px;font-size:15px;font-weight:700;color:var(--ink);cursor:pointer;font-family:inherit}
+.btn:hover{border-color:var(--accent);color:var(--accent)}
+.btn.pri{background:var(--accent);border-color:var(--accent);color:#fff}
+.btn.pri:hover{background:#4c6ef5;color:#fff}
+.btn:disabled{opacity:.5;cursor:default}
+.btns{display:flex;gap:10px;flex-wrap:wrap}
+.drop{border:2px dashed #c5cde3;border-radius:14px;padding:22px;text-align:center;color:var(--sub);background:#fafbff;margin-bottom:12px}
+.drop.on{border-color:var(--accent);background:var(--soft)}
+.drop b{color:var(--ink)}
+.card{border:1px solid var(--line);border-radius:14px;padding:16px 18px;background:#fbfcff;display:none;margin-top:12px}
+.card.on{display:block}
+.card .tt{font-size:18px;font-weight:800}
+.card .by{color:var(--sub);font-size:13.5px}
+.stats{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;margin:12px 0}
+.stats div{background:#fff;border:1px solid var(--line);border-radius:10px;padding:8px;text-align:center}
+.stats b{display:block;font-size:20px;color:var(--accent)}
+.stats span{font-size:12.5px;color:var(--sub)}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0}
+.chips span{background:var(--soft);color:#28348a;border-radius:99px;padding:3px 10px;font-size:13px;font-weight:700}
+.chips span.end{background:#fff3d1;color:#8a5a00}
+.test{margin-top:10px;border-radius:10px;padding:10px 14px;font-size:14px}
+.test.run{background:#f1f3f9;color:var(--sub)}
+.test.good{background:#e9f8ef;color:#17663f}
+.test.warn{background:#fff0f2;color:#a32035;border:1px solid #f5c2ca}
+.q{margin-bottom:16px}
+.q .lab{font-weight:800;font-size:15px}
+.q .lab small{display:inline-block;background:var(--navy);color:#fff;border-radius:6px;padding:0 7px;font-size:12px;margin-right:6px;vertical-align:2px}
+.q .ex{font-size:13.5px;color:var(--sub);margin:2px 0 6px}
+textarea{width:100%;min-height:86px;padding:11px 13px;border:1px solid var(--line);border-radius:10px;font-size:15px;font-family:inherit;line-height:1.6;resize:vertical;outline:none}
+.cnt{font-size:12.5px;color:var(--sub);text-align:right}
+.cnt.ok{color:var(--green)}
+.eth{display:grid;grid-template-columns:1fr auto;gap:8px 14px;align-items:center;font-size:14.5px}
+.eth select{padding:7px 10px;border:1px solid var(--line);border-radius:8px;font-size:14px;font-family:inherit}
+.submitbar{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+.submitbar .msg{font-size:14px;color:var(--red);font-weight:600;flex:1}
+.done{text-align:center;padding:40px 26px}
+.done .big{font-size:46px}
+.done h2{justify-content:center;font-size:22px;margin:6px 0}
+.notice{background:var(--warn);border:1px solid var(--warnb);border-radius:12px;padding:12px 16px;font-size:14px;margin-bottom:16px}
+@media (max-width:640px){.row2{grid-template-columns:1fr}.stats{grid-template-columns:repeat(3,1fr)}}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+  <div style="flex:1"><h1>📮 이야기 게임 제출하기</h1><p>저장한 게임 파일을 올리고, 만든 과정에 대한 질문 5개에 답해 주세요.</p></div>
+  <a href="./">← 게임 만들기로</a>
+</div></header>
+
+<main class="wrap" id="form">
+  <div class="notice" id="noEndpoint" style="display:none">아직 제출 받을 곳이 설정되지 않았어요. 선생님께 알려 주세요.</div>
+
+  <section>
+    <h2><span class="no">1</span>내 정보</h2>
+    <p class="desc">학번과 이름은 선생님만 볼 수 있어요.</p>
+    <div class="row2">
+      <div><label class="f" for="sid">학번 (5자리)</label><input type="text" id="sid" inputmode="numeric" maxlength="5" placeholder="예 : 10305"><div class="hint" id="sidHint"></div></div>
+      <div><label class="f" for="name">이름</label><input type="text" id="name" maxlength="10" placeholder="예 : 홍길동"></div>
+    </div>
+  </section>
+
+  <section>
+    <h2><span class="no">2</span>게임 파일</h2>
+    <p class="desc">'💾 게임 파일로 저장'으로 내려받은 html 파일을 골라 주세요. 고르면 코드를 자동으로 분석하고, 여러 번 플레이해 오류가 있는지 점검해요.</p>
+    <div class="drop" id="drop"><b>여기로 파일을 끌어다 놓거나</b><br><br>
+      <div class="btns" style="justify-content:center">
+        <button class="btn pri" id="bPick">파일 고르기</button>
+        <button class="btn" id="bLocal">이 노트북에서 만들던 게임 가져오기</button>
+      </div>
+      <input type="file" id="file" accept=".html,.htm" hidden>
+    </div>
+    <div class="card" id="card">
+      <div class="tt" id="cTitle"></div><div class="by" id="cBy"></div>
+      <div class="stats" id="cStats"></div>
+      <div style="font-size:13.5px;font-weight:700;color:var(--sub)">쓴 문법</div><div class="chips" id="cSyntax"></div>
+      <div style="font-size:13.5px;font-weight:700;color:var(--sub);margin-top:6px">엔딩</div><div class="chips" id="cEnds"></div>
+      <div class="test run" id="cTest">자동 점검 준비 중...</div>
+    </div>
+  </section>
+
+  <section>
+    <h2><span class="no">3</span>만든 과정 돌아보기</h2>
+    <p class="desc">짧아도 괜찮아요. 내 게임에서 실제로 있었던 일을 구체적으로 써 주세요. 각 질문은 20자 이상이에요.</p>
+    <div id="qs"></div>
+  </section>
+
+  <section>
+    <h2><span class="no">4</span>정보 윤리 점검</h2>
+    <div class="eth" id="eth"></div>
+  </section>
+
+  <section>
+    <div class="submitbar">
+      <button class="btn pri" id="bSend" style="font-size:16px;padding:12px 26px">제출하기</button>
+      <div class="msg" id="sendMsg"></div>
+    </div>
+  </section>
+</main>
+
+<main class="wrap" id="doneBox" style="display:none">
+  <section class="done">
+    <div class="big">🎉</div>
+    <h2>제출했어요!</h2>
+    <p id="doneTxt" style="color:var(--sub)"></p>
+    <div class="btns" style="justify-content:center;margin-top:16px">
+      <button class="btn" id="bAgain">고쳐서 다시 제출하기</button>
+      <a class="btn" href="./" style="text-decoration:none">게임 만들기로 돌아가기</a>
+    </div>
+    <p style="color:var(--sub);font-size:13.5px;margin-top:16px">다시 제출하면 마지막에 낸 것이 반영돼요.</p>
+  </section>
+</main>
+
+<script src="submit-config.js"></script>
+<script type="text/plain" id="engine-py">import sys, json, random, difflib, traceback
+
+FILE = "<내 코드>"
+
+
+class 게임오류(Exception):
+    pass
+
+
+class _입력필요(Exception):
+    pass
+
+
+class _게임끝(Exception):
+    pass
+
+
+_st = {}
+색이름 = {"검정": "#000000", "흰색": "#ffffff", "빨강": "#7a0f14", "파랑": "#12306e", "남색": "#101a3a",
+        "노랑": "#c9a227", "초록": "#14532d", "회색": "#3a3d45", "보라": "#3b1f5e", "주황": "#b4561a"}
+위치들 = ["왼쪽", "가운데", "오른쪽"]
+
+
+def _add(*e):
+    ev = _st["ev"]
+    if len(ev) >= 3000:
+        raise 게임오류("장면이 3000개를 넘었어요. 끝나지 않는 반복문이 있는지 확인하세요.")
+    ev.append(list(e))
+
+
+def _글(x):
+    if isinstance(x, (list, tuple)):
+        return ", ".join(str(v) for v in x)
+    return str(x)
+
+
+def _자료(이름, 종류, 함수):
+    if not isinstance(이름, str):
+        raise 게임오류(f"{함수}( ) 안에는 자료 이름을 따옴표로 감싸서 쓰세요. 예 : {함수}(\"교실\")")
+    n = 이름.strip()
+    if n.startswith("http://") or n.startswith("https://"):
+        return n
+    a = _st["assets"]
+    if n in a and a[n] == 종류:
+        return n
+    for k, v in a.items():  # 확장자를 붙여 쓴 경우
+        if v == 종류 and (n == k + ".png" or n == k + ".jpg" or n == k + ".jpeg" or n == k + ".mp3"
+                         or n == k + ".wav" or n == k + ".m4a" or n == k + ".webm" or n == k + ".gif"):
+            return k
+    후보 = [k for k, v in a.items() if v == 종류]
+    비슷 = difflib.get_close_matches(n, 후보, n=1, cutoff=0.4)
+    말 = "그림을" if 종류 == "image" else "소리를"
+    msg = f"'{n}' {말} 찾을 수 없어요. 내 자료에 올렸는지, 이름이 정확한지 확인하세요."
+    if 비슷:
+        msg += f" 혹시 '{비슷[0]}'인가요?"
+    raise 게임오류(msg)
+
+
+# ---------------- 학생이 쓰는 명령어 ----------------
+def 배경(그림):
+    if isinstance(그림, str) and 그림.strip() in 색이름:
+        _add("bg", "color:" + 색이름[그림.strip()])
+    else:
+        _add("bg", _자료(그림, "image", "배경"))
+
+
+def 인물(그림, 위치="가운데"):
+    if 위치 not in 위치들:
+        raise 게임오류(f"인물의 위치는 \"왼쪽\", \"가운데\", \"오른쪽\" 중 하나로 쓰세요. (지금 : {위치})")
+    _add("char", _자료(그림, "image", "인물"), 위치)
+
+
+def 인물숨기기(위치=None):
+    if 위치 is not None and 위치 not in 위치들:
+        raise 게임오류("숨길 위치는 \"왼쪽\", \"가운데\", \"오른쪽\" 중 하나로 쓰거나, 비워 두면 모두 숨겨요.")
+    _add("hide", 위치 or "")
+
+
+def 말하기(이름, 대사):
+    _add("say", _글(이름), _글(대사))
+
+
+def 설명(대사):
+    _add("say", "", _글(대사))
+
+
+def 선택(질문, 보기):
+    if isinstance(보기, str) or not hasattr(보기, "__iter__"):
+        raise 게임오류("선택( )의 보기는 리스트로 쓰세요. 예 : 선택(\"어떻게 할까?\", [\"간다\", \"안 간다\"])")
+    보기 = [_글(x) for x in 보기]
+    if len(보기) == 0:
+        raise 게임오류("선택할 보기가 하나도 없어요. 리스트가 비어 있는지 확인하세요.")
+    _add("choice", _글(질문), 보기)
+    i = _st["ai"]
+    if i < len(_st["ans"]):
+        _st["ai"] = i + 1
+        k = _st["ans"][i]
+        if not isinstance(k, int) or k >= len(보기):
+            raise _입력필요()
+        return 보기[k]
+    raise _입력필요()
+
+
+def 입력(질문=""):
+    _add("input", _글(질문))
+    i = _st["ai"]
+    if i < len(_st["ans"]):
+        _st["ai"] = i + 1
+        v = _st["ans"][i]
+        if not isinstance(v, str):
+            raise _입력필요()
+        return v
+    raise _입력필요()
+
+
+def 음악(소리):
+    _add("music", _자료(소리, "audio", "음악"))
+
+
+def 음악끄기():
+    _add("music", "")
+
+
+def 효과음(소리):
+    _add("sfx", _자료(소리, "audio", "효과음"))
+
+
+def 목소리(이름, 높이=1.0, 빠르기=1.0):
+    try:
+        높이 = float(높이); 빠르기 = float(빠르기)
+    except (TypeError, ValueError):
+        raise 게임오류("목소리의 높이와 빠르기는 숫자로 쓰세요. 예 : 목소리(\"민준\", 높이=1.2, 빠르기=1.0)")
+    _add("voice", _글(이름), max(0.1, min(2.0, 높이)), max(0.3, min(2.5, 빠르기)))
+
+
+def 기다리기(초=1):
+    try:
+        초 = float(초)
+    except (TypeError, ValueError):
+        raise 게임오류("기다리기( ) 안에는 초를 숫자로 쓰세요. 예 : 기다리기(2)")
+    _add("wait", max(0.0, min(10.0, 초)))
+
+
+def 흔들기():
+    _add("shake")
+
+
+def 번쩍(색="흰색"):
+    _add("flash", 색이름.get(색, "#ffffff"))
+
+
+def 표시(이름, 값):
+    _add("hud", _글(이름), _글(값))
+
+
+def 표시지우기(이름=None):
+    _add("hud", "" if 이름 is None else _글(이름), None)
+
+
+def 엔딩(제목="끝", 최종=False):
+    _add("end", _글(제목), bool(최종))
+    raise _게임끝()
+
+
+def 만든이(이름):
+    _add("credit", _글(이름))
+
+
+def _print(*a, sep=" ", end="\n", **k):
+    _st["out"].append(sep.join(str(x) for x in a))
+
+
+# ---------------- 오류를 알아보기 쉽게 ----------------
+def _문법풀이(e):
+    m = str(getattr(e, "msg", e))
+    if "invalid character" in m:
+        return "키보드로 칠 수 없는 글자(둥근 따옴표 “ ” ‘ ’, 전각 기호 등)가 섞여 있어요. 따옴표는 키보드의 \" 또는 ' 로 다시 쓰세요."
+    if "non-printable" in m:
+        return "눈에 보이지 않는 특수 공백이 섞여 있어요. 그 줄의 띄어쓰기를 지우고 다시 쓰세요."
+    if "expected ':'" in m:
+        return "줄 끝에 콜론(:)이 빠졌어요. if, elif, else, for, while 줄은 :로 끝나야 해요."
+    if "unterminated string" in m or "EOL" in m:
+        return "따옴표가 닫히지 않았어요. 여는 따옴표와 닫는 따옴표가 짝이 맞는지 확인하세요."
+    if "was never closed" in m:
+        return "괄호가 닫히지 않았어요. ( ) [ ] 의 짝을 확인하세요."
+    if "unmatched" in m or "does not match" in m and "paren" in m:
+        return "괄호 짝이 맞지 않아요. 여는 괄호와 닫는 괄호를 확인하세요."
+    if "expected an indented block" in m:
+        return "들여쓰기가 필요해요. if, elif, else, for, while 다음 줄은 4칸 들여 쓰세요."
+    if "unindent does not match" in m:
+        return "들여쓰기 칸 수가 위아래 줄과 맞지 않아요. 같은 묶음은 같은 칸만큼 들여 쓰세요."
+    if "unexpected indent" in m:
+        return "들여쓰기가 필요 없는 줄이 들여 쓰여 있어요. 줄 앞 공백을 지워 보세요."
+    if "Perhaps you forgot a comma" in m:
+        return "쉼표(,)가 빠진 것 같아요. 괄호 안의 값 사이에 쉼표를 넣으세요."
+    if "'=' " in m or "Maybe you meant '==' " in m or "cannot assign" in m:
+        return "비교할 때는 = 대신 == 를 써요. (= 는 변수에 값을 넣을 때)"
+    if "elif" in m or "else" in m:
+        return "elif, else는 바로 앞의 if와 같은 칸에 맞춰 써야 해요."
+    return "파이썬 문법에 맞지 않는 곳이 있어요. 괄호, 따옴표, 콜론(:), 들여쓰기를 확인하세요."
+
+
+def _오류풀이(e, ns):
+    if isinstance(e, 게임오류):
+        return str(e)
+    if isinstance(e, NameError):
+        n = getattr(e, "name", None) or str(e).split("'")[1] if "'" in str(e) else "?"
+        후보 = [k for k in ns.keys() if not k.startswith("_")]
+        비슷 = difflib.get_close_matches(n, 후보, n=1, cutoff=0.5)
+        s = f"'{n}'(이)라는 이름을 찾을 수 없어요. 변수를 먼저 만들었는지, 철자와 띄어쓰기가 맞는지 확인하세요."
+        if 비슷:
+            s += f" 혹시 '{비슷[0]}'인가요?"
+        return s
+    if isinstance(e, TypeError):
+        m = str(e)
+        if "can only concatenate str" in m or "unsupported operand" in m and "str" in m:
+            return "문자와 숫자는 바로 더할 수 없어요. str( )로 바꾸거나 f\"...{변수}...\"처럼 f-문자열을 쓰세요."
+        if "not supported between instances of 'str' and 'int'" in m or "'<' not supported" in m or "'>' not supported" in m:
+            return "문자와 숫자는 크기를 비교할 수 없어요. 입력받은 값을 int( )로 숫자로 바꿨는지 확인하세요."
+        if "positional argument" in m or "argument" in m:
+            return "명령어 괄호 안에 넣은 값의 개수가 맞지 않아요. 명령어 탭에서 쓰는 법을 확인하세요."
+        if "not callable" in m:
+            return "괄호를 붙여 실행할 수 없는 것에 괄호를 붙였어요. 변수 이름과 명령어 이름이 겹치지 않는지 확인하세요."
+        return "값의 종류(문자, 숫자, 리스트)가 맞지 않아요."
+    if isinstance(e, ValueError):
+        m = str(e)
+        if "invalid literal for int" in m:
+            return "숫자로 바꿀 수 없는 글자를 int( )로 바꾸려 했어요."
+        if "list.remove" in m or "not in list" in m:
+            return "리스트에 없는 값을 지우거나 찾으려 했어요."
+        return "값이 알맞지 않아요."
+    if isinstance(e, IndexError):
+        return "리스트의 범위를 벗어난 번호를 썼어요. 번호는 0부터 시작해요."
+    if isinstance(e, ZeroDivisionError):
+        return "0으로 나눌 수 없어요."
+    if isinstance(e, AttributeError):
+        return "그 값에는 쓸 수 없는 기능이에요. 변수의 종류를 확인하세요."
+    if isinstance(e, KeyError):
+        return "딕셔너리에 없는 키를 썼어요."
+    if isinstance(e, RecursionError):
+        return "함수가 자기 자신을 끝없이 부르고 있어요."
+    if isinstance(e, ImportError):
+        return "이 페이지에서는 그 모듈을 쓸 수 없어요. random, math 정도만 쓸 수 있어요."
+    return "실행 중에 오류가 났어요."
+
+
+def _줄번호(tb):
+    line = None
+    for fr, ln in traceback.walk_tb(tb):
+        if fr.f_code.co_filename == FILE:
+            line = ln
+    return line
+
+
+# ---------------- 실행 ----------------
+def _run(code, answers_json, seed, assets_json, got_json="[]"):
+    _st.clear()
+    _st.update(ev=[], ans=json.loads(answers_json), ai=0, assets=json.loads(assets_json), out=[])
+    result = {"status": "end", "error": None}
+    ns = {"__name__": "__main__", "print": _print, "input": 입력, "모은엔딩": list(json.loads(got_json))}
+    for k, v in list(globals().items()):
+        if k in ("배경", "인물", "인물숨기기", "말하기", "설명", "선택", "입력", "음악", "음악끄기", "효과음",
+                 "목소리", "기다리기", "흔들기", "번쩍", "표시", "표시지우기", "엔딩", "만든이", "게임오류"):
+            ns[k] = v
+    try:
+        obj = compile(code, FILE, "exec")
+    except SyntaxError as e:
+        result["status"] = "error"
+        result["error"] = {"line": e.lineno, "msg": _문법풀이(e), "detail": f"{type(e).__name__}: {e.msg}"}
+        return json.dumps({"events": [], "out": [], **result}, ensure_ascii=False)
+    random.seed(seed)
+    count = [0]
+
+    def tracer(frame, event, arg):
+        if frame.f_code.co_filename != FILE:
+            return None
+
+        def local(fr, ev, a):
+            if ev == "line":
+                count[0] += 1
+                if count[0] > 300000:
+                    raise 게임오류("코드가 너무 오래 돌아가요. 끝나지 않는 반복문(while)이 있는지 확인하세요.")
+            return local
+        return local(frame, event, arg)
+
+    sys.settrace(tracer)
+    try:
+        exec(obj, ns)
+    except _입력필요:
+        result["status"] = "need"
+    except _게임끝:
+        result["status"] = "end"
+    except BaseException as e:
+        result["status"] = "error"
+        result["error"] = {"line": _줄번호(e.__traceback__), "msg": _오류풀이(e, ns),
+                           "detail": f"{type(e).__name__}: {e}"}
+    finally:
+        sys.settrace(None)
+    return json.dumps({"events": _st["ev"], "out": _st["out"], **result}, ensure_ascii=False)
+</script>
+<script>
+"use strict";
+const ENDPOINT = (window.SUBMIT_ENDPOINT || "").trim();
+const $ = s => document.querySelector(s);
+const esc = s => String(s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+const BUILTIN = {
+  "교실": "jpg", "복도": "jpg", "과학실": "jpg", "방송실": "jpg", "계단": "jpg", "교문": "jpg",
+  "낮교실": "jpg", "연기복도": "jpg", "운동장": "jpg",
+  "학생1": "png", "학생2": "png", "경비원": "png", "그림자": "png", "선생님": "png", "소방관": "png",
+  "잔잔": "mp3", "긴장": "mp3", "종소리": "mp3", "발소리": "mp3", "문소리": "mp3",
+  "심장소리": "mp3", "쾅": "mp3", "성공": "mp3", "실패": "mp3", "화재경보": "mp3", "사이렌": "mp3"
+};
+
+const QUESTIONS = [
+  ["목적·사용자", "이 게임은 누구에게, 어떤 경험이나 메시지를 주려고 만들었나요?", "예 : 1학년 신입생이 우리 학교 시설 위치를 재미있게 익히도록 학교 탐험 게임으로 만들었어요."],
+  ["설계", "이야기를 어떻게 나누었나요? 갈림길과 엔딩이 정해지는 기준(점수, 아이템, 선택 등)을 설명해 주세요.", "예 : 용기 점수를 변수로 두고 선택마다 더하거나 빼서, 마지막에 점수 구간에 따라 엔딩 3개로 나뉘게 했어요."],
+  ["구현", "가장 공들인 코드 부분은 어디인가요? 어떤 문법을 왜 그렇게 썼는지 설명해 주세요.", "예 : 열쇠를 찾을 때까지 while로 반복하고, 이미 간 방은 리스트에서 remove로 지워 다시 고를 수 없게 했어요."],
+  ["오류 해결", "만들면서 겪은 오류나 막힌 점 하나를 골라, 무엇이 문제였고 어떻게 찾아서 고쳤는지 써 주세요.", "예 : 엔딩이 안 나와서 print로 점수를 찍어 보니 if 조건 순서가 잘못돼 있어서, 큰 점수 조건을 먼저 검사하도록 바꿨어요."],
+  ["평가·개선", "친구가 플레이해 보고 한 말이나 직접 테스트하며 고친 점, 그리고 시간이 더 있다면 추가하고 싶은 기능을 써 주세요.", "예 : 친구가 선택지 뜻이 헷갈린다고 해서 문장을 고쳤어요. 시간이 더 있으면 아이템을 조합하는 기능을 넣고 싶어요."]
+];
+const ETHICS = [
+  ["다른 사람이 만든 그림·음악·AI 생성 자료는 출처를 적었어요.", ["예", "해당 없음 (직접 만든 자료나 기본 자료만 씀)", "아니요"]],
+  ["사진이나 녹음에 나오는 친구에게 허락을 받았어요.", ["예", "해당 없음 (친구가 나오지 않음)", "아니요"]],
+  ["다른 사람을 놀리거나 불쾌하게 하는 내용이 없는지 확인했어요.", ["예", "아니요"]]
+];
+const MIN = 20;
+
+/* ---------- 화면 만들기 ---------- */
+QUESTIONS.forEach(([tag, q, ex], i) => {
+  const d = document.createElement("div"); d.className = "q";
+  d.innerHTML = `<div class="lab"><small>${i + 1} ${esc(tag)}</small>${esc(q)}</div><div class="ex">${esc(ex)}</div><textarea id="a${i}" maxlength="600"></textarea><div class="cnt" id="c${i}">0자 / ${MIN}자 이상</div>`;
+  $("#qs").append(d);
+  const ta = d.querySelector("textarea");
+  ta.addEventListener("input", () => { const n = ta.value.trim().length; const c = $("#c" + i); c.textContent = `${n}자 / ${MIN}자 이상`; c.classList.toggle("ok", n >= MIN); });
+});
+ETHICS.forEach(([t, opts], i) => {
+  const l = document.createElement("div"); l.textContent = t;
+  const s = document.createElement("select"); s.id = "e" + i;
+  s.innerHTML = '<option value="">골라 주세요</option>' + opts.map(o => `<option>${esc(o)}</option>`).join("");
+  $("#eth").append(l, s);
+});
+if (!ENDPOINT) { $("#noEndpoint").style.display = "block"; }
+
+$("#sid").addEventListener("input", () => {
+  const v = $("#sid").value.replace(/\D/g, ""); $("#sid").value = v; const h = $("#sidHint");
+  if (v.length < 5) { h.className = "hint"; h.textContent = ""; return; }
+  const g = +v[0], c = +v.slice(1, 3), n = +v.slice(3);
+  if (!g || !c || !n) { h.className = "hint bad"; h.textContent = "학번을 다시 확인해 주세요."; return; }
+  h.className = "hint ok"; h.textContent = `${g}학년 ${c}반 ${n}번이 맞나요?`;
+});
+
+/* ---------- 게임 파일 읽기 ---------- */
+let GAME = null;   // {title, code, assets, html, fileName, stats, test}
+function parseGame(html) {
+  const m = html.match(/<script id="game-data" type="application\/json">([\s\S]*?)<\/script>/);
+  if (!m) return null;
+  try { const d = JSON.parse(m[1]); return d && d.code ? d : null; } catch (e) { return null; }
+}
+$("#bPick").onclick = () => $("#file").click();
+$("#file").onchange = e => { const f = e.target.files[0]; e.target.value = ""; if (f) readFile(f); };
+const drop = $("#drop");
+drop.addEventListener("dragover", e => { e.preventDefault(); drop.classList.add("on"); });
+drop.addEventListener("dragleave", () => drop.classList.remove("on"));
+drop.addEventListener("drop", e => { e.preventDefault(); drop.classList.remove("on"); const f = e.dataTransfer.files[0]; if (f) readFile(f); });
+async function readFile(f) {
+  if (f.size > 20e6) { alertBox("파일이 너무 커요 (20MB 이하). 긴 소리 파일을 줄여 보세요."); return; }
+  const html = await f.text(); const d = parseGame(html);
+  if (!d) { alertBox("이야기 게임에서 '게임 파일로 저장'한 파일이 아니에요. 다시 골라 주세요."); return; }
+  setGame(d, html, f.name);
+}
+function alertBox(msg) { const c = $("#card"); c.classList.add("on"); $("#cTitle").textContent = "⚠ " + msg; $("#cBy").textContent = ""; $("#cStats").innerHTML = ""; $("#cSyntax").innerHTML = ""; $("#cEnds").innerHTML = ""; $("#cTest").className = "test warn"; $("#cTest").textContent = "파일을 다시 골라 주세요."; GAME = null; }
+
+/* 이 노트북의 브라우저에 자동 저장된 게임으로 파일 만들기 */
+$("#bLocal").onclick = async () => {
+  let code = null; try { code = localStorage.getItem("py-story-code"); } catch (e) {}
+  if (!code) { alertBox("이 노트북에는 만들던 게임이 없어요. 저장한 파일을 골라 주세요."); return; }
+  const assets = await new Promise(res => {
+    try {
+      const r = indexedDB.open("py-story-game", 1);
+      r.onupgradeneeded = () => r.result.createObjectStore("assets", { keyPath: "name" });
+      r.onsuccess = () => { const q = r.result.transaction("assets").objectStore("assets").getAll(); q.onsuccess = () => res(q.result || []); q.onerror = () => res([]); };
+      r.onerror = () => res([]);
+    } catch (e) { res([]); }
+  });
+  const list = [];
+  for (const a of assets) list.push({ name: a.name, type: a.type, data: await new Promise(r => { const fr = new FileReader(); fr.onload = () => r(fr.result); fr.readAsDataURL(a.blob); }) });
+  const m = code.match(/^#[ \t]*(?:게임[ \t]*제목|예시 게임)[ \t]*:[ \t]*(\S.*)$/m);
+  const title = m ? m[1].trim() : "내 이야기 게임";
+  const base = new URL("./", location.href).href;
+  const data = { v: 1, title, base, code, assets: list, saved: new Date().toISOString() };
+  let page; try { page = await (await fetch("index.html", { cache: "no-store" })).text(); } catch (e) { alertBox("게임 페이지를 불러오지 못했어요. 저장한 파일을 골라 주세요."); return; }
+  const html = page.replace(/(<script id="game-data" type="application\/json">)[\s\S]*?(<\/script>)/, (x, a, b) => a + JSON.stringify(data).replace(/</g, "\\u003c") + b);
+  setGame(data, html, title + ".html");
+};
+
+/* ---------- 코드 분석 ---------- */
+function endingNames(code) { const set = []; const re = /엔딩\(\s*["']([^"'{}]+)["']/g; let m; while ((m = re.exec(code))) if (!set.includes(m[1])) set.push(m[1]); return set; }
+function analyze(d) {
+  const code = d.code;
+  const bare = code.replace(/#.*$/gm, "").replace(/(["'])(?:\\.|(?!\1)[^\\\n])*\1/g, '""');
+  const n = re => (bare.match(re) || []).length;
+  const lines = code.split("\n").filter(l => l.trim() && !l.trim().startsWith("#")).length;
+  const syntax = [];
+  const has = (name, cond) => { if (cond) syntax.push(name); };
+  has("변수", /^[ \t]*[A-Za-z_가-힣][\w가-힣]*[ \t]*=(?!=)/m.test(bare));
+  has("조건문", /(^|\s)if\s/.test(bare));
+  has("다중 조건문", /(^|\s)elif\s/.test(bare));
+  has("리스트", /\[[^\]]*,|\.append\(|=\s*\[\s*\]/.test(bare));
+  has("for 반복문", /(^|\s)for\s.+\sin\s/.test(bare));
+  has("while 반복문", /(^|\s)while\s/.test(bare));
+  has("random 모듈", /random\./.test(bare));
+  has("f-문자열", /\bf["']/.test(code));
+  has("len 함수", /\blen\(/.test(bare));
+  has("사용자 정의 함수", /(^|\s)def\s/.test(bare));
+  has("입력 처리", /입력\(|input\(/.test(bare));
+  const mine = d.assets || [];
+  const rec = mine.filter(a => a.type === "audio" && (/^녹음/.test(a.name) || /^data:audio\/webm/.test(a.data || ""))).length;
+  const stats = {
+    lines, scenes: n(/배경\(/g), talks: n(/말하기\(|설명\(/g), choices: n(/선택\(/g),
+    endings: endingNames(code), hidden: /모은엔딩/.test(bare), final: /최종\s*=\s*True/.test(bare),
+    sounds: n(/음악\(|효과음\(/g), voices: n(/목소리\(/g), effects: n(/흔들기\(|번쩍\(|기다리기\(/g),
+    img: mine.filter(a => a.type === "image").length, aud: mine.filter(a => a.type === "audio").length - rec, rec, syntax
+  };
+  return stats;
+}
+function josa(word, a, b) { const c = word.charCodeAt(word.length - 1); if (c < 0xac00 || c > 0xd7a3) return a + "(" + b + ")"; return (c - 0xac00) % 28 ? a : b; }
+function evidenceSentence(s) {
+  const gram = s.syntax.filter(x => x !== "변수" && x !== "입력 처리" && !(x === "조건문" && s.syntax.includes("다중 조건문")));
+  const used = ["변수"].concat(gram.slice(0, 6));
+  const list = used.join(", ");
+  let t = `${list}${josa(list, "을", "를")} 활용하여 선택 지점 ${s.choices}곳, 엔딩 ${s.endings.length}개로 이루어진 분기형 이야기 게임을 구현함.`;
+  const own = [];
+  if (s.img) own.push(`그림·사진 ${s.img}개`); if (s.rec) own.push(`직접 녹음한 소리 ${s.rec}개`); if (s.aud) own.push(`소리 ${s.aud}개`);
+  if (own.length) t += ` ${own.join(", ")}를 직접 준비해 넣어 장면의 몰입감을 높임.`;
+  if (s.hidden) t += " 모은 엔딩 기록을 조건으로 열리는 숨은 장면을 설계함.";
+  return t;
+}
+
+/* ---------- 자동 점검 : 무작위로 여러 번 플레이 ---------- */
+let pyP = null;
+function loadScript(src) { return new Promise((res, rej) => { const s = document.createElement("script"); s.src = src; s.onload = res; s.onerror = rej; document.head.append(s); }); }
+function getPy() {
+  if (pyP) return pyP;
+  pyP = (async () => {
+    let idx = new URL("pyodide/", location.href).href;
+    try { await loadScript(idx + "pyodide.js"); } catch (e) { idx = "https://cdn.jsdelivr.net/npm/pyodide@314.0.8/"; await loadScript(idx + "pyodide.js"); }
+    const py = await loadPyodide({ indexURL: idx });
+    py.runPython($("#engine-py").textContent);
+    return py.globals.get("_run");
+  })();
+  pyP.catch(() => { pyP = null; });
+  return pyP;
+}
+async function autoTest(d, stats, token) {
+  const run = await getPy();
+  const map = {}; for (const k in BUILTIN) map[k] = BUILTIN[k] === "mp3" ? "audio" : "image";
+  for (const a of d.assets || []) map[a.name] = a.type;
+  const A = JSON.stringify(map), all = stats.endings, TRIES = 30;
+  const reached = new Set(); let errors = [], finished = 0;
+  for (let t = 0; t < TRIES; t++) {
+    if (token !== GAME_TOKEN) return null;
+    const got = t >= 20 ? all : [];
+    const seed = Math.floor(Math.random() * 1e9); const ans = [];
+    for (let k = 0; k < 80; k++) {
+      const r = JSON.parse(run(d.code, JSON.stringify(ans), seed, A, JSON.stringify(got)));
+      if (r.status === "need") { const e = r.events[r.events.length - 1]; ans.push(e[0] === "input" ? "1" : Math.floor(Math.random() * e[2].length)); continue; }
+      if (r.status === "error") { const key = (r.error.line || "?") + "|" + r.error.msg; if (!errors.some(x => x.key === key)) errors.push({ key, line: r.error.line, msg: r.error.msg }); }
+      else { finished++; const e = r.events[r.events.length - 1]; if (e && e[0] === "end") reached.add(e[1]); }
+      break;
+    }
+    $("#cTest").textContent = `자동 점검 중... (${t + 1}/${TRIES}번째 플레이)`;
+    await new Promise(r => setTimeout(r, 0));
+  }
+  return { tries: TRIES, finished, errors, reached: [...reached], total: all.length };
+}
+let GAME_TOKEN = null;
+async function setGame(d, html, fileName) {
+  const stats = analyze(d);
+  const token = Symbol(); GAME_TOKEN = token;
+  GAME = { title: (d.title || "내 이야기 게임").slice(0, 40), code: d.code, assets: d.assets || [], html, fileName, stats, test: null };
+  $("#card").classList.add("on");
+  $("#cTitle").textContent = GAME.title;
+  const by = (d.code.match(/만든이\(\s*["']([^"']+)["']/) || [])[1];
+  $("#cBy").textContent = `${by ? "만든이 " + by + " · " : ""}파일 ${(html.length / 1024).toFixed(0)}KB`;
+  const box = [[stats.lines, "코드 줄"], [stats.scenes, "장면 전환"], [stats.talks, "대사"], [stats.choices, "선택 지점"], [stats.img + stats.aud + stats.rec, "내 자료"]];
+  $("#cStats").innerHTML = box.map(([v, l]) => `<div><b>${v}</b><span>${l}</span></div>`).join("");
+  $("#cSyntax").innerHTML = stats.syntax.map(s => `<span>${esc(s)}</span>`).join("") || '<span style="background:#f1f3f9;color:#888">-</span>';
+  $("#cEnds").innerHTML = stats.endings.map(s => `<span class="end">${esc(s)}</span>`).join("") || '<span style="background:#f1f3f9;color:#888">엔딩( )이 없어요</span>';
+  const tb = $("#cTest"); tb.className = "test run"; tb.textContent = "자동 점검 준비 중... (파이썬을 불러오고 있어요)";
+  try {
+    const r = await autoTest(d, stats, token); if (!r || token !== GAME_TOKEN) return;
+    GAME.test = r;
+    if (r.errors.length) {
+      tb.className = "test warn";
+      tb.innerHTML = `⚠ 무작위로 ${r.tries}번 플레이해 보니 오류가 났어요.<br>` + r.errors.slice(0, 3).map(e => `· ${e.line ? e.line + "번째 줄" : "코드"} : ${esc(e.msg)}`).join("<br>") + "<br>게임으로 돌아가 고친 뒤 다시 저장해서 제출하는 걸 권해요. (이대로도 제출할 수는 있어요.)";
+    } else {
+      tb.className = "test good";
+      tb.textContent = `✓ 무작위로 ${r.tries}번 플레이해 봤어요. 오류 없이 ${r.finished}번 끝까지 갔고, 엔딩 ${r.total}개 중 ${r.reached.length}개에 도착했어요.` + (r.finished < r.tries ? " (정해진 글자를 입력해야 하는 갈래는 끝까지 못 갔을 수 있어요.)" : "");
+    }
+  } catch (e) { tb.className = "test run"; tb.textContent = "자동 점검을 하지 못했어요. 제출에는 문제없어요."; }
+}
+
+/* ---------- 제출 ---------- */
+function testText(r) {
+  if (!r) return "점검 못 함";
+  if (r.errors.length) return `오류 ${r.errors.length}종 : ` + r.errors.slice(0, 3).map(e => `${e.line || "?"}줄 ${e.msg}`).join(" / ");
+  return `오류 없음 · ${r.tries}회 중 ${r.finished}회 완주 · 도달 엔딩 ${r.reached.length}/${r.total}`;
+}
+function statsText(s) {
+  return `코드 ${s.lines}줄 · 장면 ${s.scenes} · 대사 ${s.talks} · 선택 ${s.choices} · 엔딩 ${s.endings.length}` +
+    ` · 소리·연출 ${s.sounds + s.voices + s.effects} · 내 자료 ${s.img + s.aud + s.rec}(그림 ${s.img}, 녹음 ${s.rec}, 소리 ${s.aud})`;
+}
+function b64(str) { const bytes = new TextEncoder().encode(str); let bin = ""; for (let i = 0; i < bytes.length; i += 0x8000) bin += String.fromCharCode.apply(null, bytes.subarray(i, i + 0x8000)); return btoa(bin); }
+$("#bSend").onclick = async () => {
+  const msg = $("#sendMsg"); msg.textContent = "";
+  const sid = $("#sid").value.trim(), name = $("#name").value.trim();
+  const fail = (t, el) => { msg.textContent = t; if (el) { el.scrollIntoView({ behavior: "smooth", block: "center" }); el.focus && el.focus(); } };
+  if (!ENDPOINT) return fail("제출 받을 곳이 설정되지 않았어요. 선생님께 알려 주세요.");
+  if (!/^\d{5}$/.test(sid) || $("#sidHint").classList.contains("bad")) return fail("학번 5자리를 확인해 주세요.", $("#sid"));
+  if (!name) return fail("이름을 써 주세요.", $("#name"));
+  if (!GAME) return fail("게임 파일을 골라 주세요.", $("#drop"));
+  const answers = QUESTIONS.map((_, i) => $("#a" + i).value.trim());
+  const short = answers.findIndex(a => a.length < MIN);
+  if (short >= 0) return fail(`${short + 1}번 질문을 ${MIN}자 이상 써 주세요. (지금 ${answers[short].length}자)`, $("#a" + short));
+  const ethics = ETHICS.map((_, i) => $("#e" + i).value);
+  const eNo = ethics.findIndex(v => !v);
+  if (eNo >= 0) return fail(`정보 윤리 점검 ${eNo + 1}번을 골라 주세요.`, $("#e" + eNo));
+  if (!GAME.test && !confirm("자동 점검이 아직 끝나지 않았어요. 그래도 제출할까요?")) return;
+  const s = GAME.stats;
+  const data = {
+    id: "g" + Date.now().toString(36) + Math.random().toString(36).slice(2, 8),
+    sid, name, title: GAME.title,
+    fileB64: b64(GAME.html), fileKB: Math.round(GAME.html.length / 1024),
+    lines: s.lines, scenes: s.scenes, talks: s.talks, choices: s.choices, endings: s.endings.join(", "), endCount: s.endings.length,
+    syntax: s.syntax.join(", "), mine: `그림 ${s.img} · 녹음 ${s.rec} · 소리 ${s.aud}`,
+    stats: statsText(s), test: testText(GAME.test), sentence: evidenceSentence(s),
+    answers, ethics: ["출처 표기", "친구 허락", "내용 점검"].map((t, i) => `${t} : ${ethics[i].replace(/ \(.*\)$/, "")}`).join(" / ")
+  };
+  const btn = $("#bSend"); btn.disabled = true; btn.textContent = "보내는 중...";
+  let ok = false;
+  try {
+    const r = await fetch(ENDPOINT, { method: "POST", body: JSON.stringify(data) });
+    const j = await r.json(); ok = !!j.ok; if (!ok) msg.textContent = j.msg || "제출하지 못했어요. 다시 시도해 주세요.";
+  } catch (e) {
+    try { await fetch(ENDPOINT, { method: "POST", mode: "no-cors", body: JSON.stringify(data) }); ok = true; }
+    catch (e2) { msg.textContent = "인터넷 연결을 확인하고 다시 눌러 주세요."; }
+  }
+  btn.disabled = false; btn.textContent = "제출하기";
+  if (ok) {
+    $("#form").style.display = "none"; $("#doneBox").style.display = "block";
+    $("#doneTxt").textContent = `${sid} ${name} · '${GAME.title}' 게임과 답변이 선생님께 전달됐어요.`;
+    window.scrollTo(0, 0);
+  }
+};
+$("#bAgain").onclick = () => { $("#doneBox").style.display = "none"; $("#form").style.display = "block"; window.scrollTo(0, 0); };
+setTimeout(() => getPy().catch(() => {}), 400);
+</script>
+</body>
+</html>
