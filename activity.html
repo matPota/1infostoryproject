@@ -67,7 +67,9 @@ summary{cursor:pointer;font-weight:700}
 .mn{display:flex;gap:6px;align-items:flex-end;margin-top:7px}.m1,.m2{border:1px solid var(--line);border-radius:7px;padding:7px 8px;display:grid;gap:4px;justify-items:start;white-space:nowrap}
 .ex2{display:flex;gap:10px}.sd{display:grid;gap:5px;justify-items:start;white-space:nowrap;border-right:1px solid var(--line);padding-right:10px}.fl{display:grid;gap:5px;align-content:start;justify-items:start;min-width:0}
 .help{background:#fff}.help ul{padding-left:20px;margin:10px 0 4px}.help li{margin-bottom:6px}
-header .wrap{padding-top:14px;padding-bottom:14px}header h1{font-size:23px}
+header .wrap{padding-top:14px;padding-bottom:14px;display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+header .go{color:#fff;text-decoration:none;background:rgba(255,255,255,.16);border-radius:8px;padding:8px 13px;font-size:14.5px;font-weight:700;white-space:nowrap}
+header h1{font-size:23px}
 main.wrap{padding-top:14px}
 .first{border:2px solid var(--accent);padding:18px 20px}
 .first h2{font-size:21px;margin-bottom:10px}
@@ -86,8 +88,9 @@ main.wrap{padding-top:14px}
 </head>
 <body>
 <header><div class="wrap">
-  <h1>📮 정보 활동 결과물 제출하기</h1>
-  <p>그동안 정보 시간에 만든 노트북과 작품을 모아 내는 곳이에요.</p>
+  <div><h1>📮 정보 활동 결과물 제출하기</h1>
+  <p>그동안 정보 시간에 만든 노트북과 작품을 모아 내는 곳이에요.</p></div>
+  <a class="go" href="./" target="_blank">🎮 이야기 게임으로 ↗</a>
 </div></header>
 
 <main class="wrap" id="form">
@@ -165,7 +168,8 @@ main.wrap{padding-top:14px}
     <h2>제출했어요!</h2>
     <p id="doneTxt" style="color:var(--sub)"></p>
     <p><button class="btn pri" id="bNext" type="button">다른 활동도 제출하기</button>
-    <button class="btn" id="bFix" type="button">방금 낸 것 고쳐서 다시 내기</button></p>
+    <button class="btn" id="bFix" type="button">방금 낸 것 고쳐서 다시 내기</button>
+    <a class="btn" href="./">이야기 게임으로 가기</a></p>
     <p style="color:var(--sub);font-size:14px">같은 활동을 다시 내면 마지막에 낸 것이 반영돼요. 다 냈으면 이 창을 닫아 주세요.</p>
   </section>
 </main>
